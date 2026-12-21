@@ -1,0 +1,18 @@
+{
+  "ticket": "WALLET-152-fundcode-000509",
+  "env": "152",
+  "channel": "PC_WEB",
+  "accountRef": "wallet-152",
+  "account": "",
+  "password": "",
+  "path": "本地配置 env.152.pcWebBase + /wallet/my-wallet/deposit/success?fundCode=GFJJ000763",
+  "steps": "1 login PC webtrade 152\n2 wallet recharge GFJJ000763 to success page\n3 check AMDB walletinfo fundcode vs wallet_product_id",
+  "actual": "walletinfo.fundcode=000509 and wallet_product_id=1_GFJJ000763",
+  "expected": "invest wallet should have empty fundcode when wallet_product_id=1_GFJJ000763",
+  "control": "same env most invest wallets have null fundcode (~527); only 6 anomalous including this cust",
+  "demand": "wallet fundcode write path when PC recharge to invest wallet",
+  "branch": "",
+  "error": "",
+  "api": "PC wallet deposit / recharge",
+  "screenshot": ""
+}

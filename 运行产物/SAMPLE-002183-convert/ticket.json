@@ -1,0 +1,18 @@
+﻿{
+  "ticket": "SAMPLE-002183-convert",
+  "env": "147",
+  "channel": "webapp",
+  "accountRef": "sample-webapp-147",
+  "account": "",
+  "password": "",
+  "path": "直达 #/fund-hold-detail?fundCode=002183",
+  "steps": "微信版webapp，入口见本地配置 env.147.webappBase；使用 accountRef=sample-webapp-147 登录；进入广发天天红B(002183)持仓详情，点交易状态问号，看赎回/转换/买入",
+  "actual": "弹窗「交易状态说明」显示暂不支持申购、定投和转换；底部提示「暂不支持申购、定投和转换」；转换按钮不可用",
+  "expected": "基金交易状态为停止申购时，转换仍应支持（转换按钮可用，状态说明不应将转换列为不支持）",
+  "control": "270004（广发货币A）同环境 get_fund_trade_state canTransfer=1；入口 #/fund-detail/270004，无需持仓",
+  "demand": "",
+  "branch": "",
+  "error": "暂不支持交易；弹窗：暂不支持申购和定投 / 暂不支持赎回和转换",
+  "api": "POST /147/mapi/get_fund_trade_state | RETCODE=0000 | canBuy=0 canFix=0 canRedeem=0 canTransfer=0 | buyTip=暂停申购 | sellTip空",
+  "screenshot": "fund-hold-detail-交易状态说明.png"
+}
