@@ -31,6 +31,7 @@ FILES = {
     7: "07-定位报告.md",
 }
 PAUSED = {"BLOCKED", "NEEDS_RECAPTURE", "FAILED"}
+DIAGNOSES = ("CODE_SUSPECTED", "DATA_SUSPECTED", "UNCLEAR")
 HINT = {
     "READY": "读取当前步骤说明，再用 begin --step 开始",
     "RUNNING": "继续本次尝试。确已中断且无执行者时才可 retry",
@@ -97,6 +98,8 @@ def present(value):
 def record(state, action):
     state["updatedAt"] = now()
     state["nextAction"] = HINT[state["status"]]
+    if state["currentStep"] == 7 and state["status"] in PAUSED:
+        state["nextAction"] = "解决报告生成问题后 retry，仍须登记第 7 步报告"
     state["history"].append(
         {
             "at": state["updatedAt"],
@@ -150,6 +153,9 @@ def render_markdown(state):
         "| currentStep | {currentStep} |\n"
         "| completedSteps | {completedSteps} |\n"
         "| reproduction | {reproduction} |\n"
+        "| diagnosisType | {diagnosis} |\n"
+        "| diagnosisReason | {reason} |\n"
+        "| skippedSteps | {skipped} |\n"
         "| attempt（进行中） | `{attempt}` |\n"
         "| draft | `{draft}` |\n"
         "| missingEvidence | {miss} |\n"
@@ -181,6 +187,9 @@ def render_markdown(state):
         currentStep=state.get("currentStep"),
         completedSteps=state.get("completedSteps"),
         reproduction=state.get("reproduction"),
+        diagnosis=state.get("diagnosisType") or "未登记",
+        reason=(state.get("diagnosisReason") or "无").replace("|", "&#124;"),
+        skipped=state.get("skippedSteps", []),
         attempt=state.get("attempt") or "无",
         draft=state.get("draft") or "无",
         miss=miss,
@@ -258,6 +267,9 @@ def init(path):
         "attempt": None,
         "attemptCount": {},
         "reproduction": "UNKNOWN",
+        "diagnosisType": None,
+        "diagnosisReason": None,
+        "skippedSteps": [],
         "missingEvidence": [],
         "draft": None,
         "artifacts": {},
@@ -282,6 +294,12 @@ def restore(folder):
         "状态版本、工单或 runId 不匹配",
     )
     ticket, digest = load_ticket(INPUT / (state["ticket"] + ".json"))
+    # Earlier schema-1 runs lack routing metadata. Do not invent a diagnosis.
+    state.setdefault("diagnosisType", None)
+    state.setdefault("diagnosisReason", None)
+    skipped = [n for n in range(2, state["currentStep"]) if n not in state["completedSteps"]]
+    state.setdefault("skippedSteps", skipped)
+    require(state["skippedSteps"] == skipped, "跳过步骤与已完成步骤不一致")
     require(
         ticket == state["ticket"] and digest == state["inputSha256"],
         "原始工单已变化，请新建运行，禁止复用旧证据",
@@ -308,6 +326,49 @@ def start(folder, state):
     state.update(status="RUNNING", attempt=token, draft=draft.as_posix())
 
 
+def route_report(state, reason, missing):
+    """Keep completed artifacts and record only the steps we actually bypass."""
+    step = state["currentStep"]
+    state["earlyReport"] = {
+        "fromStep": step, "reason": reason, "missingEvidence": list(missing)
+    }
+    state["skippedSteps"] = [n for n in range(2, 7) if n not in state["completedSteps"]]
+    state.update(currentStep=7, status="READY", missingEvidence=list(missing),
+                 attempt=None, draft=None)
+
+
+def diagnosis_fields(state, args):
+    step = state["currentStep"]
+    if args.diagnosis is None:
+        require(args.reason is None, "--reason 须配合 --diagnosis")
+        require(step != 4 or state["diagnosisType"] != "UNCLEAR",
+                "第 3 步未判定，查日志后须用 --diagnosis 和 --reason 重新分流")
+        return {}  # Old clients supplied only --reproduction.
+    require(step in (3, 4), "仅第 3、4 步可以登记分流")
+    reason = (args.reason or "").strip()
+    require(0 < len(reason) <= 200 and reason.isprintable() and "```" not in reason,
+            "请用 --reason 填写 1～200 字的单行脱敏依据")
+    require(not (args.reproduction == "NOT_REPRODUCED" and args.diagnosis == "CODE_SUSPECTED"),
+            "未复现不能直接登记代码嫌疑，请核对分流")
+    return {"diagnosisType": args.diagnosis, "diagnosisReason": reason}
+
+
+def complete_step(state):
+    step = state["currentStep"]
+    state.update(attempt=None, draft=None)
+    if step == 7:
+        missing = (state["earlyReport"] or {}).get("missingEvidence", [])
+        state.update(status="COMPLETED", missingEvidence=list(missing))
+    elif step == 3 and state["reproduction"] == "NOT_REPRODUCED":
+        route_report(state, "NOT_REPRODUCED", ["reproduction"])
+    elif step in (3, 4) and state["diagnosisType"] == "DATA_SUSPECTED":
+        route_report(state, "DATA_SUSPECTED", [])
+    elif step == 4 and state["diagnosisType"] == "UNCLEAR":
+        route_report(state, "UNCLEAR", ["diagnosis"])
+    else:
+        state.update(status="READY", currentStep=step + 1, missingEvidence=[])
+
+
 def advance(folder, state, args):
     step, status, cmd = state["currentStep"], state["status"], args.command
     require(status != "COMPLETED", "已结束，不能重复执行")
@@ -328,12 +389,7 @@ def advance(folder, state, args):
         start(folder, state)
     elif cmd == "report":
         require(status in PAUSED and step < 7, "仅允许从第 2 至 6 步的暂停状态转报告")
-        state["earlyReport"] = {
-            "fromStep": step,
-            "reason": status,
-            "missingEvidence": list(state["missingEvidence"]),
-        }
-        state.update(currentStep=7, status="READY", attempt=None, draft=None)
+        route_report(state, status, state["missingEvidence"])
     else:
         require(status == "RUNNING", "请先开始步骤，已暂停时用 retry")
         if cmd in ("block", "fail"):
@@ -357,6 +413,7 @@ def advance(folder, state, args):
                 (step == 3) == bool(args.reproduction),
                 "仅第 3 步必须填写 --reproduction，其他步骤不要填写",
             )
+            fields = diagnosis_fields(state, args)
             path = inside(folder, folder / state["draft"])
             require(path.is_file(), "请先将本次产物写入 draft 指定的新文件")
             data = path.read_bytes()
@@ -365,21 +422,14 @@ def advance(folder, state, args):
                 "path": state["draft"],
                 "sha256": sha(data),
                 "attempt": state["attempt"],
+                **fields,
             }
+            state.update(fields)
             state["completedSteps"].append(step)
             if step == 3:
                 state["reproduction"] = args.reproduction
             record(state, "accepted_artifact")
-            state.update(attempt=None, draft=None)
-            if step == 7:
-                state["status"] = "COMPLETED"
-            elif step == 3 and args.reproduction == "NOT_REPRODUCED":
-                state["earlyReport"] = {"fromStep": 3, "reason": "NOT_REPRODUCED"}
-                state.update(
-                    status="READY", currentStep=7, missingEvidence=["reproduction"]
-                )
-            else:
-                state.update(status="READY", currentStep=step + 1, missingEvidence=[])
+            complete_step(state)
     record(state, cmd)
 
 
@@ -402,6 +452,9 @@ def parser():
         if cmd == "retry":
             sub.add_argument("--interrupted", action="store_true")
         if cmd == "done":
+            sub.add_argument("--diagnosis", choices=DIAGNOSES,
+                             help="第 3 步分流，或在第 4 步根据日志重新分流")
+            sub.add_argument("--reason", help="分流依据（脱敏，不含账号和原始日志）")
             sub.add_argument(
                 "--reproduction",
                 choices=["REPRODUCED", "PARTIAL", "NOT_REPRODUCED"],

@@ -57,8 +57,8 @@ description: >-
                  ↓
          【分流 triage】写入第 3 步产物
                  ├─ CODE_SUSPECTED  → 4 查日志 → 5 复核版本 → 6 代码 → 7 报告
-                 ├─ DATA_SUSPECTED  → （可选弱化 4）→ report/直达 7 数据结论报告
-                 └─ UNCLEAR         → 至少做 4，再分流；仍不清则 report → 7 并写缺口
+                 ├─ DATA_SUSPECTED  → 第 3 步 done 直接转 7 数据结论报告
+                 └─ UNCLEAR         → 第 4 步 done 重新分流，仍不清则转 7 并写缺口
 ```
 
 ### 分流判定（第 3 步 done 前必须写明一类）
@@ -66,13 +66,14 @@ description: >-
 | 类型 | 何时选 | 后续 |
 |------|--------|------|
 | `CODE_SUSPECTED` | 正规业务路径能复现；接口/字段与预期不符；对照只改一个条件即分化 | 同一轮继续 4→7 |
-| `DATA_SUSPECTED` | 正规写路径造不出该组合；无流水/仅零星脏行；清数或对照库即可解释 | `report` 转第 7 步（或 begin 7）；4～6 可跳过，报告写清反证 |
-| `UNCLEAR` | 证据不足，代码/数据都可能 | 先做第 4 步；仍不清则 `report`→7，标明缺口与建议实验 |
+| `DATA_SUSPECTED` | 正规写路径造不出该组合；无流水/仅零星脏行；清数或对照库即可解释 | 第 3 步 done 自动转第 7 步，报告写清跳过 4～6 的理由和反证 |
+| `UNCLEAR` | 证据不足，代码/数据都可能 | 第 4 步登记日志后重新分流，仍不清则自动转 7，标明缺口与建议实验 |
 
 ### 推进规则（防「突然停住」）
 
 - 由 `tools/run_state.py` 维护状态。仅全新运行 init；已有运行用 status。禁止按缺失文件推算进度或手改 run.md。
-- READY 时 begin，写完 draft 后 done。`done` 且 `status=READY` 且 `currentStep<7` 时：**同一轮继续 begin 下一步**（或按分流 `report` 进 7），不要只回复「下一步可做 4～7」就结束。
+- 第 3 步 done 必须按操作指南传 `--reproduction`、`--diagnosis` 和脱敏的 `--reason`。第 3 步为 UNCLEAR 时，第 4 步 done 也须传后两个参数。不得只在草稿里写分类。
+- READY 时按返回的 currentStep 执行 begin，写完 draft 后 done。同一轮继续执行到第 7 步完成或明确暂停。已自动跳转时直接 begin 第 7 步，勿重复 report。report 仅用于第 2～6 步已暂停或失败的尝试。
 - 唯一允许中途停给用户的情况：`block` / `fail` / `NEEDS_RECAPTURE`，且回复必须含 **run、currentStep、status、missingEvidence、nextAction、一句话阻塞原因**。
 - 用户追问业务细节时：先保证本轮能落到第 7 步或上述暂停态；补充调查写进报告，不要丢掉状态机。
 - COMPLETED = 报告已交付，不代表根因已由开发确认。
