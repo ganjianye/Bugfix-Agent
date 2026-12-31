@@ -1,12 +1,12 @@
 """模型适配层：离线固定回包（默认）与在线接口占位。
 
 离线回包是「策略模型」：只根据当前允许的工具集合和证据集合选动作，
-不读取隐藏推理，不写业务状态。两个入口共用同一个策略，保证对照公平。
+不读取隐藏推理，不写业务状态。四组共用同一个策略，保证对照公平。
 """
 from __future__ import annotations
 
-from contract import TOOLS
-from fixtures import CASES
+from .contract import TOOLS
+from .fixtures import CASES
 
 
 def args_for(name, context):
@@ -37,8 +37,11 @@ class ReplayModel:
         for index, item in enumerate(self.case["perturbations"]):
             if index in self.fired or ok_calls < item["after"]:
                 continue
-            self.fired.add(index)
             kind = item["type"]
+            # 四组均对首个采集请求注入旧编号，避免固定流误测 read_ticket。
+            if kind == "stale" and "capture_network" not in context["allowed"]:
+                continue
+            self.fired.add(index)
             if kind == "stale":
                 allowed = context.get("allowed", ())
                 name = next((p for p in self.case["preferred"] if p in allowed),
@@ -87,6 +90,6 @@ class OnlineModel:
 
     def decide(self, context):
         raise RuntimeError(
-            "未配置在线模型。本分支默认使用 ReplayModel 回放；"
+            "未配置在线模型。离线实验默认使用 ReplayModel 回放。"
             "接入真实模型前须先定义结构化输出契约、超时与用量记录。"
         )

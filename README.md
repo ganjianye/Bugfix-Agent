@@ -1,178 +1,156 @@
-# 智能缺陷定位与自动修复 Agent
+# BugFix Agent · 缺陷定位与工作流对照实验
 
-> **当前分支：`exp/langgraph-router`（LangGraph 分流对照实验分支）。**
-> 下方「目录分类 / 怎么跑一张单」是**主线 main** 的用法，仅作背景保留；
-> 本分支的架构、流程图与「主线工作流 vs 实验分支」的区分办法见文末
-> **实验分支说明** 章节。实验代码在 `exp/langgraph_router/`。
+BugFix Agent 帮助测试和开发人员从一张缺陷工单追到页面请求、日志、部署版本和候选代码位置。当前阶段交付有证据的定位报告。证据不足时，记录缺项和下一步。不自动修改业务代码，不触发 Jenkins 部署。
 
-阶段 1：**仅定位报告**（不自动改码、不自动 Jenkins）。
+| 想做什么 | 入口 | 得到什么 |
+|---|---|---|
+| 在获准的测试环境排查一张工单 | [SKILL.md](SKILL.md) · [七步排查](步骤/README.md) | 可续跑的 `run.md`、证据索引、定位报告或阻塞说明 |
+| 在本机体验一次决策 | [main.py](main.py) | 指定引擎和策略的合成案例摘要，附加 `--trace` 可看节点级轨迹 |
+| 比较原生 Python 与 LangGraph | [实验过程与分析](对比实验/README.md) · [首轮报告](对比实验/首轮/report.md) · [原始结果](对比实验/首轮/results.json) | 同一批输入下的状态差异、工具行为、重规划、移交及本机耗时 |
 
-## 目录分类
+**实验边界**　两套执行引擎目前用于离线回放。真实工单沿用 Skill 和状态工具。实验使用固定策略、模拟只读工具和合成证据，无需模型密钥或公司网络，不读取本地身份配置，不写入 `运行产物/`。
 
-| 目录/文件 | 用途 |
-|-----------|------|
-| [项目计划](项目计划/README.md) | V0.1 至 V3.0 版本路线图与 [V0.2 执行清单](项目计划/V0.2-智能缺陷定位闭环.md) |
-| [项目介绍/任务状态管理.md](项目介绍/任务状态管理.md) | 设计背景、架构、跨会话恢复、重试与证据校验 |
-| [任务状态管理与 Memory 九问九答](项目介绍/任务状态管理与Memory九问九答.md) | 状态机实现、JSON 选型、可靠性、长期记忆与任务并行设计 |
-| `SKILL.md` | Cursor Agent 入口（点名 BugFix / 缺陷定位时用） |
-| `步骤/` | **公用流程** 1→7，每次工单都按这个执行 |
-| `输入/` | 工单模板 + 待跑工单 JSON |
-| `运行产物/` | **单次**排查结果（`YYYY-MM-DD` 日期目录 → ticket → runId；旧版样本保留原处） |
-| `prompts/` | 提示词 |
-| `config/` | 敏感配置说明、示例和加密文件；明文与密钥不入库 |
-| `设计文档/` | 方案说明、长文、流程图（背景材料，不是执行步骤） |
+## 快速开始
 
-## 怎么跑一张单
+从仓库根目录运行以下命令。首轮验证环境为 Windows、Python 3.12.7、LangGraph 1.0.10。`-X utf8` 让中文输出和重定向使用 UTF-8。
 
-1. 将模板填好后保存为 `输入/tickets/<ticket>.json`。编号须与文件名一致。工单中只放测试身份别名，勿写口令。本机先执行 `python tools/secrets_config.py decrypt`，再用 `config/local.secrets.json` 解析别名。
-2. 对话触发，例如：
+### 仅运行原生 Python
+
+无需第三方依赖。这个例子会看到 `STALE_ATTEMPT`、一次重规划和一次有效采集。
+
+```powershell
+python -X utf8 main.py --engine native --mode workflow --case stale-attempt --trace
+```
+
+### 运行四组对照
+
+已有匹配版本的环境可以直接运行最后一行。新环境可把虚拟环境建在仓库外。安装依赖需要可用的包源，安装完成后实验可全程离线运行。
+
+```powershell
+python -m venv ../.venv-bugfix
+../.venv-bugfix/Scripts/python.exe -m pip install -r exp/langgraph_router/requirements.txt
+../.venv-bugfix/Scripts/python.exe -X utf8 -m evaluation.benchmark --all
+```
+
+下文的 `python` 表示已选好依赖环境的解释器。`--all` 默认每个组合执行 10 轮，只打印报告。指定 `--output` 才会写文件，复跑请使用新目录，避免改写首轮记录。
+
+```powershell
+python -X utf8 -m evaluation.benchmark --all --repeat 10 --output 对比实验/复跑01
+python -X utf8 main.py --engine langgraph --mode workflow --case duplicate-trigger
+python -X utf8 main.py --engine langgraph --mode agent --case model-timeout --trace
+python -X utf8 main.py --engine langgraph --mode auto --case evidence-insufficient --trace
+```
+
+单组省略 `--case` 会运行该组全部案例。`native` 只接受 `workflow`。不支持的组合会报错，避免悄悄切换到另一套引擎。案例异常、断言失败或 A/B 输出差异会使相应的批量评测以非零状态退出。
+
+## 整体架构
+
+两个入口共用业务进度规则。工单由文件保存进度，实验把每次执行隔离在内存里。只有评测器负责汇总实验结果。
+
+```mermaid
+flowchart TD
+    T["测试工单 JSON"] --> S["SKILL.md 与七步排查"]
+    S --> F["tools/run_state.py 文件状态命令"]
+    F --> P["run.md · attempts · 定位报告"]
+    F --> R["共享分流校验与 complete_step"]
+    X["五个合成案例"] --> M["main.py 或 evaluation.benchmark"]
+    M --> E["engines.run_case"]
+    E --> A["A 原生 Python 循环"]
+    E --> G["LangGraph StateGraph"]
+    G --> B["B 固定步骤"]
+    G --> C["C Agent 路由"]
+    G --> D["D Auto 混合路由"]
+    A --> N["共享节点与执行器"]
+    B --> N
+    C --> N
+    D --> N
+    N --> L["ReplayModel 与七个只读工具契约"]
+    N --> H["core.authority 内存状态桥接"]
+    H --> R
+    N --> O["状态 · 工具观察 · 节点轨迹"]
+    O --> V["统一验收与 A/B 逐字段比较"]
+    V --> W["report.md 与 results.json"]
+```
+
+### 两套引擎，四种执行组合
+
+| 组 | 引擎 / 模式 | 谁决定下一步 | 要验证的问题 |
+|---|---|---|---|
+| A | `native / workflow` | [原生循环](engines/native.py) 根据当前步骤、重规划和暂停标记调度 | 无框架时能否独立执行同一固定流程 |
+| B | `langgraph / workflow` | [StateGraph 条件边](engines/langgraph_router.py) 连接相同的固定步骤 | 改变调度器后，状态和轨迹能否保持一致 |
+| C | `langgraph / agent` | 回放策略从完整白名单选工具，图负责提交判断和处理失败 | 去掉固定步骤限制后，动作次数和路径如何变化 |
+| D | `langgraph / auto` | 固定流程起步，遇到未判定或可恢复失败时移交一次 | 在明确路径保留固定流程，异常路径能否正确移交 |
+
+- **状态规则**　[core/authority.py](core/authority.py) 调用 [tools/run_state.py](tools/run_state.py) 的 `complete_step`。判断经 `diagnosis_fields` 校验。每轮独立构造模型、尝试编号和状态，无进程级共享模型。
+- **工具和证据**　[工具契约](core/contract.py) 限定工具名、参数、步骤权限、运行编号、尝试编号和证据引用。[执行器](core/executor.py) 记录调用与观察，重复动作和过期结果有独立拒绝码。
+- **可复核性**　`requestedMode` 保存入口，`mode` 保存最终模式。`authorityTransitions` 记录进度转换，`trace` 记录节点动作，`stopReason` 解释为何暂停。`cost` 是模拟预算单位。
+- **实验边界**　A 是为对照编写的 Python 调度器。原先由 Cursor 阅读步骤说明的完整排查过程未纳入计时。C、D 使用 [ReplayModel](core/model.py) 的预设策略，尚未接入在线 LLM。
+
+## 首轮发现
+
+五个合成案例覆盖数据嫌疑、证据不足、旧尝试晚到、重复触发和模型超时。每个组合重复 10 次。全部 20 个组合均通过行为验收，其中每组 3 个案例完成、2 个按预期阻塞。
+
+| 组 | 通过案例 | 回放决策次数 | 工具执行次数 | 重规划 | 移交 | 单次 P50 |
+|---|---:|---:|---:|---:|---:|---:|
+| A | 5/5 | 26 | 6 | 3 | 0 | 0.131 ms |
+| B | 5/5 | 26 | 6 | 3 | 0 | 8.543 ms |
+| C | 5/5 | 13 | 6 | 3 | 0 | 7.043 ms |
+| D | 5/5 | 24 | 6 | 1 | 3 | 14.841 ms |
+
+动作数取每组五个案例各一次，P50 取每组 50 次正式运行。A、B 在 50 次配对比较中除引擎名外输出完全一致。C 的回放决策较少，四组实际执行工具次数相同。D 发生三次移交，模型超时时直接停止。图构建计入耗时，尚未测量线上延迟、真实费用或根因准确率。详见[差异排查和选型依据](对比实验/README.md)。
+
+## 排查真实工单
+
+1. 从 [工单模板](输入/ticket-template.json) 创建 `输入/tickets/<ticket>.json`，确保编号与文件名一致。仅填测试身份别名。需要账号时按 [本地配置说明](config/README.md) 准备获准的测试环境。密钥和明文凭据不得入库。
+2. 在支持该 Skill 的会话中发出 `按 BugFix Agent / SKILL.md，跑 输入/tickets/<ticket>.json`。新任务登记一次，保存返回的 `run`。可参考[状态命令及续跑示例](步骤/任务状态管理.md)。
+3. 接收工单、补全环境并记录部署基线，采集页面失败组和对照组请求。数据嫌疑可直接进入报告，未判定先查日志再分流，代码嫌疑继续复核部署版本并定位方法。证据不足时记录阻塞原因和所需补充。
+4. 新会话用 `按 BugFix Agent 继续 <日期>/<ticket>/<runId>，先看 status`。状态工具支持旧版 `<ticket>/<runId>`。新运行按运行编号的 UTC 日期归档，不要在续跑时重复初始化。
+
+[历史样本](运行产物/2026-12-29/SAMPLE-002183-convert/README.md) 为人工记录，目录日期是归档日期。旧样本不能代替新运行的证据。
+
+## 项目目录
 
 ```text
-按 BugFix Agent / SKILL.md，跑 输入/tickets/<ticket>.json
+Bugfix-Agent/
+├── README.md                      项目入口
+├── SKILL.md                       测试工单的执行约定
+├── main.py                        离线单组 CLI
+├── core/
+│   ├── nodes.py                   RouterState、初始状态、共享节点
+│   ├── authority.py               调用主线业务状态转换
+│   ├── contract.py                七个工具与动作校验
+│   ├── executor.py                工具执行、观察和拒绝记录
+│   ├── fixtures.py                五个合成案例及预期
+│   └── model.py                   ReplayModel 和在线占位
+├── engines/
+│   ├── __init__.py                四组映射和统一 run_case
+│   ├── native.py                  A 组，原生 Python 循环
+│   └── langgraph_router.py        B / C / D 组，图与条件边
+├── evaluation/
+│   ├── checks.py                  行为断言和摘要
+│   └── benchmark.py               重复运行、差异检查与报告
+├── exp/langgraph_router/          历史三组 CLI、依赖、兼容测试与决策记录
+├── tools/                         run_state.py、secrets_config.py
+├── tests/                         任务状态及双引擎回归
+├── 对比实验/                      实验过程、报告与 JSON 原始结果
+├── 步骤/                          七步操作规范和状态命令
+├── 输入/                          工单模板与 tickets
+├── 运行产物/                      日期 / 工单 / 运行编号
+├── prompts/                       定位诊断提示词
+├── config/                        配置说明与示例
+├── 项目介绍/                      任务状态设计与 Memory 问答
+├── 项目计划/                      版本路线与验收记录
+└── 设计文档/                      方案背景
 ```
 
-3. 新任务使用 Python 3.9+ 标准库工具创建 `运行产物/<YYYY-MM-DD>/<ticket>/<runId>/run.md`（日期取 runId 前缀的 UTC 日期）。保存返回的 `run` 编号（形如 `日期/工单编号/运行编号`）。
-4. 换会话时说「按 BugFix Agent 继续 <日期>/<ticket>/<runId>，先看 status」。也兼容旧的 `<ticket>/<runId>` 定位。详见[任务状态管理](步骤/任务状态管理.md)。
+## 回归与延伸阅读
 
-## 公用 vs 单次
-
-- **不要**把某次样本细节写进 `步骤/`  
-- 样本/运行结果只放 `运行产物/`：新运行按 `运行产物/<YYYY-MM-DD>/<ticket>/<runId>/`，旧版 `运行产物/<ticket>/<runId>/` 原样保留、可继续读取
-
-## 当前样本
-
-`运行产物/2026-12-29/SAMPLE-002183-convert/` 为旧版人工记录，已按日期归档（并非 12-29 当天生成）。保留原件，不自动认定步骤已完成。新运行按状态管理说明重新登记。
-
----
-
-## 实验分支说明（exp/langgraph-router）
-
-**定位**：对应 `AI-Agent岗位匹配与项目补强计划.md` 的 B2「用同一组案例做一次框架与自研实现的对照」。
-只增加 `exp/langgraph_router/`，**不修改** `SKILL.md`、`步骤/`、`tools/run_state.py`、`prompts/`；
-主线 main 保持原样。当前状态：离线原型，合成数据，未接真实模型与内网，未进入主线。
-
-### 1. 架构分层
-
-```mermaid
-flowchart TB
-  subgraph ENTRY["入口层：三种执行入口"]
-    W["workflow 固定图 1→7"]
-    G["agent 自主路由 无步骤"]
-    A["auto 自主选择 移交"]
-  end
-  subgraph DECIDE["决策与校验层"]
-    M["ModelAdapter 离线回放 / 在线占位"]
-    C["contract.py 工具白名单与动作校验"]
-    X["executor.py 校验→执行→观察→轨迹"]
-  end
-  subgraph TOOLS["能力层：唯一能力面"]
-    T["7 个只读工具：工单/复现/日志/契约/版本/代码定位"]
-  end
-  subgraph AUTH["权威状态：复用主线"]
-    RS["tools/run_state.py complete_step / diagnosis_fields / require"]
-  end
-  subgraph CTX["执行上下文：LangGraph"]
-    ST["RouterState 轨迹/观察/预算/尝试号/当前节点"]
-  end
-  W --> M
-  G --> M
-  A --> M
-  M --> C --> X --> T
-  X --> ST
-  C --> RS
-  X -->|结构化判断| RS
-  RS -->|条件边只读转换结果| W
-  RS -->|条件边只读转换结果| G
+```powershell
+python -X utf8 -m unittest discover -s tests -v
+python -X utf8 -m unittest discover -s exp/langgraph_router/tests -v
+python -X utf8 exp/langgraph_router/runner.py --all
 ```
 
-三条硬规则：**工具是唯一能力面**（节点只收窄允许集合，模型选工具与参数）；
-**一套权威状态**（`complete_step` 决定推进、跳步、暂停、完成，图状态只存执行上下文）；
-**判断只作校验输入**（模型无权写 `run.md`，无权把报告标记为人工已确认）。
+前两条分别运行 33 项和 7 项测试。最后一条保留[历史三组入口](exp/langgraph_router/README.md)，仅运行 B/C/D。只需验证工单状态工具时，可运行 `python -m unittest discover -s tests -p test_run_state.py`。
 
-### 2. 流程图：workflow / auto 的条件边
-
-```mermaid
-flowchart TD
-  START([START]) --> S1["s1 校验工单"]
-  S1 --> S2["s2 补全上下文"]
-  S2 --> S3["s3 复现与 Network"]
-  S3 --> TRI{"triage 条件边"}
-  TRI -->|CODE_SUSPECTED| S4["s4 查日志"]
-  TRI -->|UNCLEAR 且 workflow| S4
-  TRI -->|UNCLEAR 且 auto| HAND["autonomous 移交 agent 路由"]
-  TRI -->|DATA_SUSPECTED| REP["report 第 7 步"]
-  S4 --> TRI2{"重新分流条件边"}
-  TRI2 -->|代码嫌疑| S5["s5 复核版本"]
-  S5 --> S6["s6 代码定位"]
-  S6 --> REP
-  TRI2 -->|仍不清 / 数据嫌疑| REP
-  S1 -.->|拒绝/空观察/超时| RPL["replan 换 attempt"]
-  S3 -.->|拒绝/空观察/超时| RPL
-  S4 -.->|拒绝/空观察/超时| RPL
-  RPL -->|预算内| BACK["回到失败节点"]
-  RPL -->|预算或次数耗尽| PAUSE["pause 待复核"]
-  BACK -.-> S1
-  HAND --> REP
-  REP --> END([END])
-  PAUSE --> END
-```
-
-`auto` 只在 `UNCLEAR` 分流点或首次失败点发生移交；数据嫌疑等明确路径继续固定图，
-所以「自主选择」不是无条件把一切交给模型。
-
-### 3. 流程图：agent 自主路由循环
-
-```mermaid
-flowchart TD
-  D["decide 模型选动作"] -->|tool| V{"contract 校验"}
-  V -->|通过| EX["execute_tool 执行只读工具"]
-  EX --> O["登记观察 + 写轨迹"]
-  O --> D
-  V -->|未知工具/越权/旧尝试/重复调用| R["replan 换 attempt"]
-  D -->|timeout| P1["pause MODEL_TIMEOUT"]
-  D -->|decision| SU["submit 结构化判断"]
-  SU --> AU["authority.transition 交给主线状态机"]
-  AU -->|第 7 步| REP2["report 交付"]
-  AU -->|ASK_HUMAN| P2["pause NEEDS_HUMAN"]
-  AU -->|其他| D
-  R -->|预算内| D
-  R -->|耗尽| P3["pause 待复核"]
-  REP2 --> E2([END])
-```
-
-### 4. 怎么区分：之前的工作流 vs 这条分支
-
-| 判断项 | 之前的工作流（main） | 这条分支（exp/langgraph-router） |
-|---|---|---|
-| 分支标识 | `git branch --show-current` → `main` | → `exp/langgraph-router` |
-| 触发入口 | Cursor 对话「按 BugFix Agent / SKILL.md，跑 输入/tickets/xxx.json」 | 命令行 `exp/langgraph_router/runner.py --mode workflow\|agent\|auto` |
-| 执行主体 | Cursor Agent 读 `步骤/N、….md` 与 `SKILL.md` 约定 | LangGraph `StateGraph` 的条件边 + `ReplayModel` 离线回放 |
-| 流程约束 | 文档约定 1→7、第 3 步后分流 | 代码里的 `add_conditional_edges`；步骤只是工具权限边界 |
-| 权威状态 | `运行产物/<日期>/<ticket>/<runId>/run.md`（`json:bugfix-state` 状态块），`tools/run_state.py` 落盘 | 复用同一 `complete_step` 做转换，但状态留在内存 `RouterState`，**不写 `运行产物/`** |
-| 可用能力 | 步骤说明 + 本地知识库 + 日志/版本工具（人工/CLI 触发） | 7 个只读工具白名单，模型选工具、程序校验后回传观察 |
-| 模型调用 | 主线尚未接真实 LLM API 调用代码 | 默认离线回放；`--online` 只是占位，未配置会明确报错 |
-| 产物识别 | `run.md`、`attempts/`、`07-定位报告.md` | `--trace` JSON：`mode`、`handoffs`、`authorityTransitions`、`trace[].node`、`rejections[].code` |
-| 用途 | 日常排障、真实工单、跨会话恢复、24 个离线回归 | 面试讲框架对照、验证分流/重规划/移交、B2 对照实验 |
-
-**怎么选**：
-
-- 要跑真实工单、要跨会话恢复、要交付定位报告 → 切回 `main`，按 SKILL.md 跑。
-- 要演示「模型自主选工具并经程序校验」、要解释 LangGraph 条件边与失败恢复、要跑对照回归 → 留在实验分支。
-- **不要在本分支跑真实工单**，也不要把实验产物当成主线验收证据；两者口径不同。
-- 判断刚跑过哪条路径：`--case ... --mode auto --trace` 里 `handoffs=1` 表示发生过移交，
-  `mode=agent` 且 `trace[].node=decide` 表示走的自主路由；`transitions` 全部来自 `complete_step`。
-  主线则看 `运行产物/` 下有没有当天的 `run.md`。
-
-### 5. 快速运行与验收
-
-```bash
-python -m venv .venv-exp
-.venv-exp/Scripts/python.exe -m pip install -r exp/langgraph_router/requirements.txt
-.venv-exp/Scripts/python.exe exp/langgraph_router/runner.py --all
-.venv-exp/Scripts/python.exe exp/langgraph_router/runner.py --case evidence-insufficient --mode auto --trace
-.venv-exp/Scripts/python.exe -m unittest discover -s exp/langgraph_router/tests -v
-```
-
-实测：5 组合成案例 × 3 入口 = 15 组执行，0 条行为断言失败；7 个 unittest 全过。
-实现细节见 [`exp/langgraph_router/README.md`](exp/langgraph_router/README.md)，
-对照结论与进入主线的门槛见 [`exp/langgraph_router/决策记录.md`](exp/langgraph_router/决策记录.md)。
+[版本路线图](项目计划/README.md) · [V0.2 清单](项目计划/V0.2-智能缺陷定位闭环.md) · [状态管理设计](项目介绍/任务状态管理.md) · [状态与 Memory 九问](项目介绍/任务状态管理与Memory九问九答.md) · [报告提示词](prompts/定位诊断.md)

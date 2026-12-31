@@ -1,20 +1,12 @@
 """执行器：模型发起动作，程序校验、执行只读工具、回传观察、登记轨迹。
 
-工具是唯一能力面；节点只决定「允许哪些工具」，不替模型写步骤提示词。
+节点限定每步允许的工具，模型决定动作，执行器只返回合成观察。
 """
 from __future__ import annotations
 
-import contract
-from authority import trace
-from fixtures import observation, registered_evidence
-
-_MODEL = None
-
-
-def set_model(model):
-    """本实验用内存注册，避免把模型对象写进图状态（图状态只存执行上下文）。"""
-    global _MODEL
-    _MODEL = model
+from . import contract
+from .authority import trace
+from .fixtures import observation, registered_evidence
 
 
 def model_context(state, phase=None):
@@ -31,8 +23,8 @@ def model_context(state, phase=None):
     }
 
 
-def ask_model(state, phase=None, node="decide"):
-    action = _MODEL.decide(model_context(state, phase))
+def ask_model(state, model, phase=None, node="decide"):
+    action = model.decide(model_context(state, phase))
     trace(state, node, "model_action", actionType=action.get("type"),
           tool=action.get("name"))
     return action

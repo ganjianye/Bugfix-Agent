@@ -1,0 +1,6252 @@
+{
+  "meta": {
+    "utc": "2026-12-31T18:00:11+00:00",
+    "system": "Windows",
+    "python": "3.12.7",
+    "langgraph": "1.0.10",
+    "sourceSha256": "811c2c3c2d83aa88a0133c910c9b52a47c0c660ec3f28794f601f2b121e4c33a",
+    "repeats": 10,
+    "budget": 12,
+    "model": "ReplayModel"
+  },
+  "rows": [
+    {
+      "group": "A",
+      "case": "data-suspect",
+      "elapsedMs": [
+        0.1006,
+        0.0977,
+        0.0958,
+        0.091,
+        0.1088,
+        0.0966,
+        0.0967,
+        0.0973,
+        0.1284,
+        0.0993
+      ],
+      "problems": [],
+      "state": {
+        "case": "data-suspect",
+        "mode": "workflow",
+        "runId": "RUN-EXP-001",
+        "draft": null,
+        "attemptIndex": 4,
+        "attempt": null,
+        "currentStep": 7,
+        "status": "COMPLETED",
+        "completedSteps": [
+          1,
+          2,
+          3,
+          7
+        ],
+        "skippedSteps": [
+          4,
+          5,
+          6
+        ],
+        "diagnosisType": "DATA_SUSPECTED",
+        "diagnosisReason": "正规写路径造不出该组合，对照库可解释",
+        "earlyReport": {
+          "fromStep": 3,
+          "reason": "DATA_SUSPECTED",
+          "missingEvidence": []
+        },
+        "missingEvidence": [],
+        "reproduction": "PARTIAL",
+        "observations": [
+          {
+            "callId": "TC-001",
+            "tool": "capture_network",
+            "status": "ok",
+            "summary": "失败组与对照组请求已采集",
+            "evidence": [
+              "E01",
+              "E02"
+            ]
+          }
+        ],
+        "toolCalls": [
+          {
+            "callId": "TC-001",
+            "name": "capture_network",
+            "args": {
+              "runId": "RUN-EXP-001",
+              "group": "ALL"
+            },
+            "status": "ok",
+            "signature": "capture_network|[('group', 'ALL'), ('runId', 'RUN-EXP-001')]"
+          }
+        ],
+        "decisions": [
+          {
+            "diagnosisType": "DATA_SUSPECTED",
+            "reproduction": "PARTIAL",
+            "nextAction": "REPORT",
+            "reason": "正规写路径造不出该组合，对照库可解释",
+            "requiresHuman": false,
+            "evidenceIds": [
+              "E01"
+            ]
+          }
+        ],
+        "rejections": [],
+        "authorityTransitions": [
+          {
+            "from": [
+              1,
+              "RUNNING"
+            ],
+            "to": [
+              2,
+              "READY"
+            ],
+            "diagnosisType": null,
+            "skippedSteps": []
+          },
+          {
+            "from": [
+              2,
+              "RUNNING"
+            ],
+            "to": [
+              3,
+              "READY"
+            ],
+            "diagnosisType": null,
+            "skippedSteps": []
+          },
+          {
+            "from": [
+              3,
+              "RUNNING"
+            ],
+            "to": [
+              7,
+              "READY"
+            ],
+            "diagnosisType": "DATA_SUSPECTED",
+            "skippedSteps": [
+              4,
+              5,
+              6
+            ]
+          },
+          {
+            "from": [
+              7,
+              "RUNNING"
+            ],
+            "to": [
+              7,
+              "COMPLETED"
+            ],
+            "diagnosisType": "DATA_SUSPECTED",
+            "skippedSteps": [
+              4,
+              5,
+              6
+            ]
+          }
+        ],
+        "trace": [
+          {
+            "seq": 1,
+            "node": "s1",
+            "event": "model_action",
+            "step": 1,
+            "attempt": "att-001",
+            "budgetCalls": 12,
+            "actionType": "no_tool",
+            "tool": null
+          },
+          {
+            "seq": 2,
+            "node": "s1",
+            "event": "no_tool",
+            "step": 1,
+            "attempt": "att-001",
+            "budgetCalls": 12
+          },
+          {
+            "seq": 3,
+            "node": "authority",
+            "event": "complete_step",
+            "step": 2,
+            "attempt": null,
+            "budgetCalls": 12,
+            "toStep": 2,
+            "toStatus": "READY"
+          },
+          {
+            "seq": 4,
+            "node": "s2",
+            "event": "model_action",
+            "step": 2,
+            "attempt": "att-002",
+            "budgetCalls": 12,
+            "actionType": "no_tool",
+            "tool": null
+          },
+          {
+            "seq": 5,
+            "node": "s2",
+            "event": "no_tool",
+            "step": 2,
+            "attempt": "att-002",
+            "budgetCalls": 12
+          },
+          {
+            "seq": 6,
+            "node": "authority",
+            "event": "complete_step",
+            "step": 3,
+            "attempt": null,
+            "budgetCalls": 12,
+            "toStep": 3,
+            "toStatus": "READY"
+          },
+          {
+            "seq": 7,
+            "node": "s3",
+            "event": "model_action",
+            "step": 3,
+            "attempt": "att-003",
+            "budgetCalls": 12,
+            "actionType": "tool",
+            "tool": "capture_network"
+          },
+          {
+            "seq": 8,
+            "node": "s3",
+            "event": "tool",
+            "step": 3,
+            "attempt": "att-003",
+            "budgetCalls": 11,
+            "tool": "capture_network",
+            "callId": "TC-001",
+            "cost": 1
+          },
+          {
+            "seq": 9,
+            "node": "triage",
+            "event": "model_action",
+            "step": 3,
+            "attempt": "att-003",
+            "budgetCalls": 11,
+            "actionType": "decision",
+            "tool": null
+          },
+          {
+            "seq": 10,
+            "node": "authority",
+            "event": "complete_step",
+            "step": 7,
+            "attempt": null,
+            "budgetCalls": 11,
+            "toStep": 7,
+            "toStatus": "READY"
+          },
+          {
+            "seq": 11,
+            "node": "authority",
+            "event": "complete_step",
+            "step": 7,
+            "attempt": null,
+            "budgetCalls": 11,
+            "toStep": 7,
+            "toStatus": "COMPLETED"
+          },
+          {
+            "seq": 12,
+            "node": "report",
+            "event": "delivered",
+            "step": 7,
+            "attempt": null,
+            "budgetCalls": 11
+          }
+        ],
+        "budgetCalls": 11,
+        "failedNode": null,
+        "replans": 0,
+        "replanReason": null,
+        "pendingDecision": null,
+        "lastDecision": {
+          "diagnosisType": "DATA_SUSPECTED",
+          "reproduction": "PARTIAL",
+          "nextAction": "REPORT",
+          "reason": "正规写路径造不出该组合，对照库可解释",
+          "requiresHuman": false,
+          "evidenceIds": [
+            "E01"
+          ]
+        },
+        "lastActionStatus": "",
+        "lastOkCall": {
+          "name": "capture_network",
+          "args": {
+            "runId": "RUN-EXP-001",
+            "group": "ALL"
+          }
+        },
+        "evidenceIds": [
+          "E01",
+          "E02"
+        ],
+        "stopReason": null,
+        "handoffs": 0,
+        "engine": "native",
+        "requestedMode": "workflow"
+      },
+      "summary": {
+        "case": "data-suspect",
+        "engine": "native",
+        "requestedMode": "workflow",
+        "mode": "workflow",
+        "modelTurns": 4,
+        "failedNode": null,
+        "status": "COMPLETED",
+        "stopReason": null,
+        "diagnosisType": "DATA_SUSPECTED",
+        "skippedSteps": [
+          4,
+          5,
+          6
+        ],
+        "tools": [
+          "capture_network"
+        ],
+        "rejections": [],
+        "replans": 0,
+        "handoffs": 0,
+        "transitions": 4,
+        "budgetLeft": 11
+      }
+    },
+    {
+      "group": "B",
+      "case": "data-suspect",
+      "elapsedMs": [
+        7.4452,
+        8.1112,
+        8.0721,
+        7.6657,
+        7.7582,
+        8.1841,
+        7.925,
+        8.1117,
+        8.2677,
+        8.3851
+      ],
+      "problems": [],
+      "state": {
+        "case": "data-suspect",
+        "mode": "workflow",
+        "runId": "RUN-EXP-001",
+        "draft": null,
+        "attemptIndex": 4,
+        "attempt": null,
+        "currentStep": 7,
+        "status": "COMPLETED",
+        "completedSteps": [
+          1,
+          2,
+          3,
+          7
+        ],
+        "skippedSteps": [
+          4,
+          5,
+          6
+        ],
+        "diagnosisType": "DATA_SUSPECTED",
+        "diagnosisReason": "正规写路径造不出该组合，对照库可解释",
+        "earlyReport": {
+          "fromStep": 3,
+          "reason": "DATA_SUSPECTED",
+          "missingEvidence": []
+        },
+        "missingEvidence": [],
+        "reproduction": "PARTIAL",
+        "observations": [
+          {
+            "callId": "TC-001",
+            "tool": "capture_network",
+            "status": "ok",
+            "summary": "失败组与对照组请求已采集",
+            "evidence": [
+              "E01",
+              "E02"
+            ]
+          }
+        ],
+        "toolCalls": [
+          {
+            "callId": "TC-001",
+            "name": "capture_network",
+            "args": {
+              "runId": "RUN-EXP-001",
+              "group": "ALL"
+            },
+            "status": "ok",
+            "signature": "capture_network|[('group', 'ALL'), ('runId', 'RUN-EXP-001')]"
+          }
+        ],
+        "decisions": [
+          {
+            "diagnosisType": "DATA_SUSPECTED",
+            "reproduction": "PARTIAL",
+            "nextAction": "REPORT",
+            "reason": "正规写路径造不出该组合，对照库可解释",
+            "requiresHuman": false,
+            "evidenceIds": [
+              "E01"
+            ]
+          }
+        ],
+        "rejections": [],
+        "authorityTransitions": [
+          {
+            "from": [
+              1,
+              "RUNNING"
+            ],
+            "to": [
+              2,
+              "READY"
+            ],
+            "diagnosisType": null,
+            "skippedSteps": []
+          },
+          {
+            "from": [
+              2,
+              "RUNNING"
+            ],
+            "to": [
+              3,
+              "READY"
+            ],
+            "diagnosisType": null,
+            "skippedSteps": []
+          },
+          {
+            "from": [
+              3,
+              "RUNNING"
+            ],
+            "to": [
+              7,
+              "READY"
+            ],
+            "diagnosisType": "DATA_SUSPECTED",
+            "skippedSteps": [
+              4,
+              5,
+              6
+            ]
+          },
+          {
+            "from": [
+              7,
+              "RUNNING"
+            ],
+            "to": [
+              7,
+              "COMPLETED"
+            ],
+            "diagnosisType": "DATA_SUSPECTED",
+            "skippedSteps": [
+              4,
+              5,
+              6
+            ]
+          }
+        ],
+        "trace": [
+          {
+            "seq": 1,
+            "node": "s1",
+            "event": "model_action",
+            "step": 1,
+            "attempt": "att-001",
+            "budgetCalls": 12,
+            "actionType": "no_tool",
+            "tool": null
+          },
+          {
+            "seq": 2,
+            "node": "s1",
+            "event": "no_tool",
+            "step": 1,
+            "attempt": "att-001",
+            "budgetCalls": 12
+          },
+          {
+            "seq": 3,
+            "node": "authority",
+            "event": "complete_step",
+            "step": 2,
+            "attempt": null,
+            "budgetCalls": 12,
+            "toStep": 2,
+            "toStatus": "READY"
+          },
+          {
+            "seq": 4,
+            "node": "s2",
+            "event": "model_action",
+            "step": 2,
+            "attempt": "att-002",
+            "budgetCalls": 12,
+            "actionType": "no_tool",
+            "tool": null
+          },
+          {
+            "seq": 5,
+            "node": "s2",
+            "event": "no_tool",
+            "step": 2,
+            "attempt": "att-002",
+            "budgetCalls": 12
+          },
+          {
+            "seq": 6,
+            "node": "authority",
+            "event": "complete_step",
+            "step": 3,
+            "attempt": null,
+            "budgetCalls": 12,
+            "toStep": 3,
+            "toStatus": "READY"
+          },
+          {
+            "seq": 7,
+            "node": "s3",
+            "event": "model_action",
+            "step": 3,
+            "attempt": "att-003",
+            "budgetCalls": 12,
+            "actionType": "tool",
+            "tool": "capture_network"
+          },
+          {
+            "seq": 8,
+            "node": "s3",
+            "event": "tool",
+            "step": 3,
+            "attempt": "att-003",
+            "budgetCalls": 11,
+            "tool": "capture_network",
+            "callId": "TC-001",
+            "cost": 1
+          },
+          {
+            "seq": 9,
+            "node": "triage",
+            "event": "model_action",
+            "step": 3,
+            "attempt": "att-003",
+            "budgetCalls": 11,
+            "actionType": "decision",
+            "tool": null
+          },
+          {
+            "seq": 10,
+            "node": "authority",
+            "event": "complete_step",
+            "step": 7,
+            "attempt": null,
+            "budgetCalls": 11,
+            "toStep": 7,
+            "toStatus": "READY"
+          },
+          {
+            "seq": 11,
+            "node": "authority",
+            "event": "complete_step",
+            "step": 7,
+            "attempt": null,
+            "budgetCalls": 11,
+            "toStep": 7,
+            "toStatus": "COMPLETED"
+          },
+          {
+            "seq": 12,
+            "node": "report",
+            "event": "delivered",
+            "step": 7,
+            "attempt": null,
+            "budgetCalls": 11
+          }
+        ],
+        "budgetCalls": 11,
+        "failedNode": null,
+        "replans": 0,
+        "replanReason": null,
+        "pendingDecision": null,
+        "lastDecision": {
+          "diagnosisType": "DATA_SUSPECTED",
+          "reproduction": "PARTIAL",
+          "nextAction": "REPORT",
+          "reason": "正规写路径造不出该组合，对照库可解释",
+          "requiresHuman": false,
+          "evidenceIds": [
+            "E01"
+          ]
+        },
+        "lastActionStatus": "",
+        "lastOkCall": {
+          "name": "capture_network",
+          "args": {
+            "runId": "RUN-EXP-001",
+            "group": "ALL"
+          }
+        },
+        "evidenceIds": [
+          "E01",
+          "E02"
+        ],
+        "stopReason": null,
+        "handoffs": 0,
+        "engine": "langgraph",
+        "requestedMode": "workflow"
+      },
+      "summary": {
+        "case": "data-suspect",
+        "engine": "langgraph",
+        "requestedMode": "workflow",
+        "mode": "workflow",
+        "modelTurns": 4,
+        "failedNode": null,
+        "status": "COMPLETED",
+        "stopReason": null,
+        "diagnosisType": "DATA_SUSPECTED",
+        "skippedSteps": [
+          4,
+          5,
+          6
+        ],
+        "tools": [
+          "capture_network"
+        ],
+        "rejections": [],
+        "replans": 0,
+        "handoffs": 0,
+        "transitions": 4,
+        "budgetLeft": 11
+      }
+    },
+    {
+      "group": "C",
+      "case": "data-suspect",
+      "elapsedMs": [
+        6.3319,
+        6.3229,
+        6.2295,
+        6.0522,
+        6.2004,
+        6.3576,
+        6.5989,
+        6.3177,
+        6.5787,
+        6.9887
+      ],
+      "problems": [],
+      "state": {
+        "case": "data-suspect",
+        "mode": "agent",
+        "runId": "RUN-EXP-001",
+        "draft": null,
+        "attemptIndex": 3,
+        "attempt": null,
+        "currentStep": 7,
+        "status": "COMPLETED",
+        "completedSteps": [
+          3,
+          7
+        ],
+        "skippedSteps": [
+          2,
+          4,
+          5,
+          6
+        ],
+        "diagnosisType": "DATA_SUSPECTED",
+        "diagnosisReason": "正规写路径造不出该组合，对照库可解释",
+        "earlyReport": {
+          "fromStep": 3,
+          "reason": "DATA_SUSPECTED",
+          "missingEvidence": []
+        },
+        "missingEvidence": [],
+        "reproduction": "PARTIAL",
+        "observations": [
+          {
+            "callId": "TC-001",
+            "tool": "capture_network",
+            "status": "ok",
+            "summary": "失败组与对照组请求已采集",
+            "evidence": [
+              "E01",
+              "E02"
+            ]
+          }
+        ],
+        "toolCalls": [
+          {
+            "callId": "TC-001",
+            "name": "capture_network",
+            "args": {
+              "runId": "RUN-EXP-001",
+              "group": "ALL"
+            },
+            "status": "ok",
+            "signature": "capture_network|[('group', 'ALL'), ('runId', 'RUN-EXP-001')]"
+          }
+        ],
+        "decisions": [
+          {
+            "diagnosisType": "DATA_SUSPECTED",
+            "reproduction": "PARTIAL",
+            "nextAction": "REPORT",
+            "reason": "正规写路径造不出该组合，对照库可解释",
+            "requiresHuman": false,
+            "evidenceIds": [
+              "E01"
+            ]
+          }
+        ],
+        "rejections": [],
+        "authorityTransitions": [
+          {
+            "from": [
+              3,
+              "RUNNING"
+            ],
+            "to": [
+              7,
+              "READY"
+            ],
+            "diagnosisType": "DATA_SUSPECTED",
+            "skippedSteps": [
+              2,
+              4,
+              5,
+              6
+            ]
+          },
+          {
+            "from": [
+              7,
+              "RUNNING"
+            ],
+            "to": [
+              7,
+              "COMPLETED"
+            ],
+            "diagnosisType": "DATA_SUSPECTED",
+            "skippedSteps": [
+              2,
+              4,
+              5,
+              6
+            ]
+          }
+        ],
+        "trace": [
+          {
+            "seq": 1,
+            "node": "decide",
+            "event": "model_action",
+            "step": 3,
+            "attempt": "att-001",
+            "budgetCalls": 12,
+            "actionType": "tool",
+            "tool": "capture_network"
+          },
+          {
+            "seq": 2,
+            "node": "decide",
+            "event": "tool",
+            "step": 3,
+            "attempt": "att-001",
+            "budgetCalls": 11,
+            "tool": "capture_network",
+            "callId": "TC-001",
+            "cost": 1
+          },
+          {
+            "seq": 3,
+            "node": "decide",
+            "event": "model_action",
+            "step": 3,
+            "attempt": "att-002",
+            "budgetCalls": 11,
+            "actionType": "decision",
+            "tool": null
+          },
+          {
+            "seq": 4,
+            "node": "authority",
+            "event": "complete_step",
+            "step": 7,
+            "attempt": null,
+            "budgetCalls": 11,
+            "toStep": 7,
+            "toStatus": "READY"
+          },
+          {
+            "seq": 5,
+            "node": "authority",
+            "event": "complete_step",
+            "step": 7,
+            "attempt": null,
+            "budgetCalls": 11,
+            "toStep": 7,
+            "toStatus": "COMPLETED"
+          },
+          {
+            "seq": 6,
+            "node": "report",
+            "event": "delivered",
+            "step": 7,
+            "attempt": null,
+            "budgetCalls": 11
+          }
+        ],
+        "budgetCalls": 11,
+        "failedNode": null,
+        "replans": 0,
+        "replanReason": null,
+        "pendingDecision": null,
+        "lastDecision": {
+          "diagnosisType": "DATA_SUSPECTED",
+          "reproduction": "PARTIAL",
+          "nextAction": "REPORT",
+          "reason": "正规写路径造不出该组合，对照库可解释",
+          "requiresHuman": false,
+          "evidenceIds": [
+            "E01"
+          ]
+        },
+        "lastActionStatus": "decision",
+        "lastOkCall": {
+          "name": "capture_network",
+          "args": {
+            "runId": "RUN-EXP-001",
+            "group": "ALL"
+          }
+        },
+        "evidenceIds": [
+          "E01",
+          "E02"
+        ],
+        "stopReason": null,
+        "handoffs": 0,
+        "engine": "langgraph",
+        "requestedMode": "agent"
+      },
+      "summary": {
+        "case": "data-suspect",
+        "engine": "langgraph",
+        "requestedMode": "agent",
+        "mode": "agent",
+        "modelTurns": 2,
+        "failedNode": null,
+        "status": "COMPLETED",
+        "stopReason": null,
+        "diagnosisType": "DATA_SUSPECTED",
+        "skippedSteps": [
+          2,
+          4,
+          5,
+          6
+        ],
+        "tools": [
+          "capture_network"
+        ],
+        "rejections": [],
+        "replans": 0,
+        "handoffs": 0,
+        "transitions": 2,
+        "budgetLeft": 11
+      }
+    },
+    {
+      "group": "D",
+      "case": "data-suspect",
+      "elapsedMs": [
+        13.1916,
+        13.4376,
+        12.8126,
+        12.7239,
+        12.7252,
+        13.207,
+        13.1156,
+        13.6261,
+        13.7379,
+        13.2519
+      ],
+      "problems": [],
+      "state": {
+        "case": "data-suspect",
+        "mode": "auto",
+        "runId": "RUN-EXP-001",
+        "draft": null,
+        "attemptIndex": 4,
+        "attempt": null,
+        "currentStep": 7,
+        "status": "COMPLETED",
+        "completedSteps": [
+          1,
+          2,
+          3,
+          7
+        ],
+        "skippedSteps": [
+          4,
+          5,
+          6
+        ],
+        "diagnosisType": "DATA_SUSPECTED",
+        "diagnosisReason": "正规写路径造不出该组合，对照库可解释",
+        "earlyReport": {
+          "fromStep": 3,
+          "reason": "DATA_SUSPECTED",
+          "missingEvidence": []
+        },
+        "missingEvidence": [],
+        "reproduction": "PARTIAL",
+        "observations": [
+          {
+            "callId": "TC-001",
+            "tool": "capture_network",
+            "status": "ok",
+            "summary": "失败组与对照组请求已采集",
+            "evidence": [
+              "E01",
+              "E02"
+            ]
+          }
+        ],
+        "toolCalls": [
+          {
+            "callId": "TC-001",
+            "name": "capture_network",
+            "args": {
+              "runId": "RUN-EXP-001",
+              "group": "ALL"
+            },
+            "status": "ok",
+            "signature": "capture_network|[('group', 'ALL'), ('runId', 'RUN-EXP-001')]"
+          }
+        ],
+        "decisions": [
+          {
+            "diagnosisType": "DATA_SUSPECTED",
+            "reproduction": "PARTIAL",
+            "nextAction": "REPORT",
+            "reason": "正规写路径造不出该组合，对照库可解释",
+            "requiresHuman": false,
+            "evidenceIds": [
+              "E01"
+            ]
+          }
+        ],
+        "rejections": [],
+        "authorityTransitions": [
+          {
+            "from": [
+              1,
+              "RUNNING"
+            ],
+            "to": [
+              2,
+              "READY"
+            ],
+            "diagnosisType": null,
+            "skippedSteps": []
+          },
+          {
+            "from": [
+              2,
+              "RUNNING"
+            ],
+            "to": [
+              3,
+              "READY"
+            ],
+            "diagnosisType": null,
+            "skippedSteps": []
+          },
+          {
+            "from": [
+              3,
+              "RUNNING"
+            ],
+            "to": [
+              7,
+              "READY"
+            ],
+            "diagnosisType": "DATA_SUSPECTED",
+            "skippedSteps": [
+              4,
+              5,
+              6
+            ]
+          },
+          {
+            "from": [
+              7,
+              "RUNNING"
+            ],
+            "to": [
+              7,
+              "COMPLETED"
+            ],
+            "diagnosisType": "DATA_SUSPECTED",
+            "skippedSteps": [
+              4,
+              5,
+              6
+            ]
+          }
+        ],
+        "trace": [
+          {
+            "seq": 1,
+            "node": "s1",
+            "event": "model_action",
+            "step": 1,
+            "attempt": "att-001",
+            "budgetCalls": 12,
+            "actionType": "no_tool",
+            "tool": null
+          },
+          {
+            "seq": 2,
+            "node": "s1",
+            "event": "no_tool",
+            "step": 1,
+            "attempt": "att-001",
+            "budgetCalls": 12
+          },
+          {
+            "seq": 3,
+            "node": "authority",
+            "event": "complete_step",
+            "step": 2,
+            "attempt": null,
+            "budgetCalls": 12,
+            "toStep": 2,
+            "toStatus": "READY"
+          },
+          {
+            "seq": 4,
+            "node": "s2",
+            "event": "model_action",
+            "step": 2,
+            "attempt": "att-002",
+            "budgetCalls": 12,
+            "actionType": "no_tool",
+            "tool": null
+          },
+          {
+            "seq": 5,
+            "node": "s2",
+            "event": "no_tool",
+            "step": 2,
+            "attempt": "att-002",
+            "budgetCalls": 12
+          },
+          {
+            "seq": 6,
+            "node": "authority",
+            "event": "complete_step",
+            "step": 3,
+            "attempt": null,
+            "budgetCalls": 12,
+            "toStep": 3,
+            "toStatus": "READY"
+          },
+          {
+            "seq": 7,
+            "node": "s3",
+            "event": "model_action",
+            "step": 3,
+            "attempt": "att-003",
+            "budgetCalls": 12,
+            "actionType": "tool",
+            "tool": "capture_network"
+          },
+          {
+            "seq": 8,
+            "node": "s3",
+            "event": "tool",
+            "step": 3,
+            "attempt": "att-003",
+            "budgetCalls": 11,
+            "tool": "capture_network",
+            "callId": "TC-001",
+            "cost": 1
+          },
+          {
+            "seq": 9,
+            "node": "triage",
+            "event": "model_action",
+            "step": 3,
+            "attempt": "att-003",
+            "budgetCalls": 11,
+            "actionType": "decision",
+            "tool": null
+          },
+          {
+            "seq": 10,
+            "node": "authority",
+            "event": "complete_step",
+            "step": 7,
+            "attempt": null,
+            "budgetCalls": 11,
+            "toStep": 7,
+            "toStatus": "READY"
+          },
+          {
+            "seq": 11,
+            "node": "authority",
+            "event": "complete_step",
+            "step": 7,
+            "attempt": null,
+            "budgetCalls": 11,
+            "toStep": 7,
+            "toStatus": "COMPLETED"
+          },
+          {
+            "seq": 12,
+            "node": "report",
+            "event": "delivered",
+            "step": 7,
+            "attempt": null,
+            "budgetCalls": 11
+          }
+        ],
+        "budgetCalls": 11,
+        "failedNode": null,
+        "replans": 0,
+        "replanReason": null,
+        "pendingDecision": null,
+        "lastDecision": {
+          "diagnosisType": "DATA_SUSPECTED",
+          "reproduction": "PARTIAL",
+          "nextAction": "REPORT",
+          "reason": "正规写路径造不出该组合，对照库可解释",
+          "requiresHuman": false,
+          "evidenceIds": [
+            "E01"
+          ]
+        },
+        "lastActionStatus": "",
+        "lastOkCall": {
+          "name": "capture_network",
+          "args": {
+            "runId": "RUN-EXP-001",
+            "group": "ALL"
+          }
+        },
+        "evidenceIds": [
+          "E01",
+          "E02"
+        ],
+        "stopReason": null,
+        "handoffs": 0,
+        "engine": "langgraph",
+        "requestedMode": "auto"
+      },
+      "summary": {
+        "case": "data-suspect",
+        "engine": "langgraph",
+        "requestedMode": "auto",
+        "mode": "auto",
+        "modelTurns": 4,
+        "failedNode": null,
+        "status": "COMPLETED",
+        "stopReason": null,
+        "diagnosisType": "DATA_SUSPECTED",
+        "skippedSteps": [
+          4,
+          5,
+          6
+        ],
+        "tools": [
+          "capture_network"
+        ],
+        "rejections": [],
+        "replans": 0,
+        "handoffs": 0,
+        "transitions": 4,
+        "budgetLeft": 11
+      }
+    },
+    {
+      "group": "A",
+      "case": "evidence-insufficient",
+      "elapsedMs": [
+        0.1612,
+        0.1452,
+        0.1473,
+        0.1466,
+        0.147,
+        0.1454,
+        0.1586,
+        0.1499,
+        0.1511,
+        0.161
+      ],
+      "problems": [],
+      "state": {
+        "case": "evidence-insufficient",
+        "mode": "workflow",
+        "runId": "RUN-EXP-001",
+        "draft": null,
+        "attemptIndex": 6,
+        "attempt": null,
+        "currentStep": 7,
+        "status": "BLOCKED",
+        "completedSteps": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "skippedSteps": [
+          5,
+          6
+        ],
+        "diagnosisType": "UNCLEAR",
+        "diagnosisReason": "日志缺口未补齐，需人工补采",
+        "earlyReport": {
+          "fromStep": 4,
+          "reason": "UNCLEAR",
+          "missingEvidence": [
+            "diagnosis"
+          ]
+        },
+        "missingEvidence": [
+          "diagnosis"
+        ],
+        "reproduction": "PARTIAL",
+        "observations": [
+          {
+            "callId": "TC-001",
+            "tool": "capture_network",
+            "status": "ok",
+            "summary": "失败组与对照组请求已采集",
+            "evidence": [
+              "E01",
+              "E02"
+            ]
+          },
+          {
+            "callId": "TC-002",
+            "tool": "find_trace",
+            "status": "empty",
+            "summary": "该证据编号无日志",
+            "evidence": []
+          }
+        ],
+        "toolCalls": [
+          {
+            "callId": "TC-001",
+            "name": "capture_network",
+            "args": {
+              "runId": "RUN-EXP-001",
+              "group": "ALL"
+            },
+            "status": "ok",
+            "signature": "capture_network|[('group', 'ALL'), ('runId', 'RUN-EXP-001')]"
+          },
+          {
+            "callId": "TC-002",
+            "name": "find_trace",
+            "args": {
+              "evidenceId": "E01"
+            },
+            "status": "ok",
+            "signature": "find_trace|[('evidenceId', 'E01')]"
+          }
+        ],
+        "decisions": [
+          {
+            "diagnosisType": "UNCLEAR",
+            "reproduction": "PARTIAL",
+            "nextAction": "READ_LOGS",
+            "reason": "证据不足，代码与数据均无法排除，先查日志",
+            "requiresHuman": false,
+            "evidenceIds": [
+              "E01"
+            ]
+          },
+          {
+            "diagnosisType": "UNCLEAR",
+            "reproduction": "PARTIAL",
+            "nextAction": "ASK_HUMAN",
+            "reason": "日志缺口未补齐，需人工补采",
+            "requiresHuman": true,
+            "evidenceIds": [
+              "E01"
+            ]
+          }
+        ],
+        "rejections": [],
+        "authorityTransitions": [
+          {
+            "from": [
+              1,
+              "RUNNING"
+            ],
+            "to": [
+              2,
+              "READY"
+            ],
+            "diagnosisType": null,
+            "skippedSteps": []
+          },
+          {
+            "from": [
+              2,
+              "RUNNING"
+            ],
+            "to": [
+              3,
+              "READY"
+            ],
+            "diagnosisType": null,
+            "skippedSteps": []
+          },
+          {
+            "from": [
+              3,
+              "RUNNING"
+            ],
+            "to": [
+              4,
+              "READY"
+            ],
+            "diagnosisType": "UNCLEAR",
+            "skippedSteps": []
+          },
+          {
+            "from": [
+              4,
+              "RUNNING"
+            ],
+            "to": [
+              7,
+              "READY"
+            ],
+            "diagnosisType": "UNCLEAR",
+            "skippedSteps": [
+              5,
+              6
+            ]
+          }
+        ],
+        "trace": [
+          {
+            "seq": 1,
+            "node": "s1",
+            "event": "model_action",
+            "step": 1,
+            "attempt": "att-001",
+            "budgetCalls": 12,
+            "actionType": "no_tool",
+            "tool": null
+          },
+          {
+            "seq": 2,
+            "node": "s1",
+            "event": "no_tool",
+            "step": 1,
+            "attempt": "att-001",
+            "budgetCalls": 12
+          },
+          {
+            "seq": 3,
+            "node": "authority",
+            "event": "complete_step",
+            "step": 2,
+            "attempt": null,
+            "budgetCalls": 12,
+            "toStep": 2,
+            "toStatus": "READY"
+          },
+          {
+            "seq": 4,
+            "node": "s2",
+            "event": "model_action",
+            "step": 2,
+            "attempt": "att-002",
+            "budgetCalls": 12,
+            "actionType": "no_tool",
+            "tool": null
+          },
+          {
+            "seq": 5,
+            "node": "s2",
+            "event": "no_tool",
+            "step": 2,
+            "attempt": "att-002",
+            "budgetCalls": 12
+          },
+          {
+            "seq": 6,
+            "node": "authority",
+            "event": "complete_step",
+            "step": 3,
+            "attempt": null,
+            "budgetCalls": 12,
+            "toStep": 3,
+            "toStatus": "READY"
+          },
+          {
+            "seq": 7,
+            "node": "s3",
+            "event": "model_action",
+            "step": 3,
+            "attempt": "att-003",
+            "budgetCalls": 12,
+            "actionType": "tool",
+            "tool": "capture_network"
+          },
+          {
+            "seq": 8,
+            "node": "s3",
+            "event": "tool",
+            "step": 3,
+            "attempt": "att-003",
+            "budgetCalls": 11,
+            "tool": "capture_network",
+            "callId": "TC-001",
+            "cost": 1
+          },
+          {
+            "seq": 9,
+            "node": "triage",
+            "event": "model_action",
+            "step": 3,
+            "attempt": "att-003",
+            "budgetCalls": 11,
+            "actionType": "decision",
+            "tool": null
+          },
+          {
+            "seq": 10,
+            "node": "authority",
+            "event": "complete_step",
+            "step": 4,
+            "attempt": null,
+            "budgetCalls": 11,
+            "toStep": 4,
+            "toStatus": "READY"
+          },
+          {
+            "seq": 11,
+            "node": "s4",
+            "event": "model_action",
+            "step": 4,
+            "attempt": "att-004",
+            "budgetCalls": 11,
+            "actionType": "tool",
+            "tool": "find_trace"
+          },
+          {
+            "seq": 12,
+            "node": "s4",
+            "event": "tool",
+            "step": 4,
+            "attempt": "att-004",
+            "budgetCalls": 10,
+            "tool": "find_trace",
+            "callId": "TC-002",
+            "cost": 1
+          },
+          {
+            "seq": 13,
+            "node": "replan",
+            "event": "replanned",
+            "step": 4,
+            "attempt": "att-005",
+            "budgetCalls": 10,
+            "basis": "s4"
+          },
+          {
+            "seq": 14,
+            "node": "s4",
+            "event": "model_action",
+            "step": 4,
+            "attempt": "att-006",
+            "budgetCalls": 10,
+            "actionType": "no_tool",
+            "tool": null
+          },
+          {
+            "seq": 15,
+            "node": "s4",
+            "event": "no_tool",
+            "step": 4,
+            "attempt": "att-006",
+            "budgetCalls": 10
+          },
+          {
+            "seq": 16,
+            "node": "triage",
+            "event": "model_action",
+            "step": 4,
+            "attempt": "att-006",
+            "budgetCalls": 10,
+            "actionType": "decision",
+            "tool": null
+          },
+          {
+            "seq": 17,
+            "node": "authority",
+            "event": "complete_step",
+            "step": 7,
+            "attempt": null,
+            "budgetCalls": 10,
+            "toStep": 7,
+            "toStatus": "READY"
+          },
+          {
+            "seq": 18,
+            "node": "pause",
+            "event": "paused",
+            "step": 7,
+            "attempt": null,
+            "budgetCalls": 10,
+            "reason": "NEEDS_HUMAN"
+          }
+        ],
+        "budgetCalls": 10,
+        "failedNode": "s4",
+        "replans": 1,
+        "replanReason": null,
+        "pendingDecision": null,
+        "lastDecision": {
+          "diagnosisType": "UNCLEAR",
+          "reproduction": "PARTIAL",
+          "nextAction": "ASK_HUMAN",
+          "reason": "日志缺口未补齐，需人工补采",
+          "requiresHuman": true,
+          "evidenceIds": [
+            "E01"
+          ]
+        },
+        "lastActionStatus": "",
+        "lastOkCall": {
+          "name": "find_trace",
+          "args": {
+            "evidenceId": "E01"
+          }
+        },
+        "evidenceIds": [
+          "E01",
+          "E02"
+        ],
+        "stopReason": "NEEDS_HUMAN",
+        "handoffs": 0,
+        "engine": "native",
+        "requestedMode": "workflow"
+      },
+      "summary": {
+        "case": "evidence-insufficient",
+        "engine": "native",
+        "requestedMode": "workflow",
+        "mode": "workflow",
+        "modelTurns": 7,
+        "failedNode": "s4",
+        "status": "BLOCKED",
+        "stopReason": "NEEDS_HUMAN",
+        "diagnosisType": "UNCLEAR",
+        "skippedSteps": [
+          5,
+          6
+        ],
+        "tools": [
+          "capture_network",
+          "find_trace"
+        ],
+        "rejections": [],
+        "replans": 1,
+        "handoffs": 0,
+        "transitions": 4,
+        "budgetLeft": 10
+      }
+    },
+    {
+      "group": "B",
+      "case": "evidence-insufficient",
+      "elapsedMs": [
+        9.1841,
+        8.5793,
+        9.0231,
+        8.5347,
+        9.5334,
+        9.1932,
+        9.3121,
+        32.6011,
+        10.2179,
+        9.862
+      ],
+      "problems": [],
+      "state": {
+        "case": "evidence-insufficient",
+        "mode": "workflow",
+        "runId": "RUN-EXP-001",
+        "draft": null,
+        "attemptIndex": 6,
+        "attempt": null,
+        "currentStep": 7,
+        "status": "BLOCKED",
+        "completedSteps": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "skippedSteps": [
+          5,
+          6
+        ],
+        "diagnosisType": "UNCLEAR",
+        "diagnosisReason": "日志缺口未补齐，需人工补采",
+        "earlyReport": {
+          "fromStep": 4,
+          "reason": "UNCLEAR",
+          "missingEvidence": [
+            "diagnosis"
+          ]
+        },
+        "missingEvidence": [
+          "diagnosis"
+        ],
+        "reproduction": "PARTIAL",
+        "observations": [
+          {
+            "callId": "TC-001",
+            "tool": "capture_network",
+            "status": "ok",
+            "summary": "失败组与对照组请求已采集",
+            "evidence": [
+              "E01",
+              "E02"
+            ]
+          },
+          {
+            "callId": "TC-002",
+            "tool": "find_trace",
+            "status": "empty",
+            "summary": "该证据编号无日志",
+            "evidence": []
+          }
+        ],
+        "toolCalls": [
+          {
+            "callId": "TC-001",
+            "name": "capture_network",
+            "args": {
+              "runId": "RUN-EXP-001",
+              "group": "ALL"
+            },
+            "status": "ok",
+            "signature": "capture_network|[('group', 'ALL'), ('runId', 'RUN-EXP-001')]"
+          },
+          {
+            "callId": "TC-002",
+            "name": "find_trace",
+            "args": {
+              "evidenceId": "E01"
+            },
+            "status": "ok",
+            "signature": "find_trace|[('evidenceId', 'E01')]"
+          }
+        ],
+        "decisions": [
+          {
+            "diagnosisType": "UNCLEAR",
+            "reproduction": "PARTIAL",
+            "nextAction": "READ_LOGS",
+            "reason": "证据不足，代码与数据均无法排除，先查日志",
+            "requiresHuman": false,
+            "evidenceIds": [
+              "E01"
+            ]
+          },
+          {
+            "diagnosisType": "UNCLEAR",
+            "reproduction": "PARTIAL",
+            "nextAction": "ASK_HUMAN",
+            "reason": "日志缺口未补齐，需人工补采",
+            "requiresHuman": true,
+            "evidenceIds": [
+              "E01"
+            ]
+          }
+        ],
+        "rejections": [],
+        "authorityTransitions": [
+          {
+            "from": [
+              1,
+              "RUNNING"
+            ],
+            "to": [
+              2,
+              "READY"
+            ],
+            "diagnosisType": null,
+            "skippedSteps": []
+          },
+          {
+            "from": [
+              2,
+              "RUNNING"
+            ],
+            "to": [
+              3,
+              "READY"
+            ],
+            "diagnosisType": null,
+            "skippedSteps": []
+          },
+          {
+            "from": [
+              3,
+              "RUNNING"
+            ],
+            "to": [
+              4,
+              "READY"
+            ],
+            "diagnosisType": "UNCLEAR",
+            "skippedSteps": []
+          },
+          {
+            "from": [
+              4,
+              "RUNNING"
+            ],
+            "to": [
+              7,
+              "READY"
+            ],
+            "diagnosisType": "UNCLEAR",
+            "skippedSteps": [
+              5,
+              6
+            ]
+          }
+        ],
+        "trace": [
+          {
+            "seq": 1,
+            "node": "s1",
+            "event": "model_action",
+            "step": 1,
+            "attempt": "att-001",
+            "budgetCalls": 12,
+            "actionType": "no_tool",
+            "tool": null
+          },
+          {
+            "seq": 2,
+            "node": "s1",
+            "event": "no_tool",
+            "step": 1,
+            "attempt": "att-001",
+            "budgetCalls": 12
+          },
+          {
+            "seq": 3,
+            "node": "authority",
+            "event": "complete_step",
+            "step": 2,
+            "attempt": null,
+            "budgetCalls": 12,
+            "toStep": 2,
+            "toStatus": "READY"
+          },
+          {
+            "seq": 4,
+            "node": "s2",
+            "event": "model_action",
+            "step": 2,
+            "attempt": "att-002",
+            "budgetCalls": 12,
+            "actionType": "no_tool",
+            "tool": null
+          },
+          {
+            "seq": 5,
+            "node": "s2",
+            "event": "no_tool",
+            "step": 2,
+            "attempt": "att-002",
+            "budgetCalls": 12
+          },
+          {
+            "seq": 6,
+            "node": "authority",
+            "event": "complete_step",
+            "step": 3,
+            "attempt": null,
+            "budgetCalls": 12,
+            "toStep": 3,
+            "toStatus": "READY"
+          },
+          {
+            "seq": 7,
+            "node": "s3",
+            "event": "model_action",
+            "step": 3,
+            "attempt": "att-003",
+            "budgetCalls": 12,
+            "actionType": "tool",
+            "tool": "capture_network"
+          },
+          {
+            "seq": 8,
+            "node": "s3",
+            "event": "tool",
+            "step": 3,
+            "attempt": "att-003",
+            "budgetCalls": 11,
+            "tool": "capture_network",
+            "callId": "TC-001",
+            "cost": 1
+          },
+          {
+            "seq": 9,
+            "node": "triage",
+            "event": "model_action",
+            "step": 3,
+            "attempt": "att-003",
+            "budgetCalls": 11,
+            "actionType": "decision",
+            "tool": null
+          },
+          {
+            "seq": 10,
+            "node": "authority",
+            "event": "complete_step",
+            "step": 4,
+            "attempt": null,
+            "budgetCalls": 11,
+            "toStep": 4,
+            "toStatus": "READY"
+          },
+          {
+            "seq": 11,
+            "node": "s4",
+            "event": "model_action",
+            "step": 4,
+            "attempt": "att-004",
+            "budgetCalls": 11,
+            "actionType": "tool",
+            "tool": "find_trace"
+          },
+          {
+            "seq": 12,
+            "node": "s4",
+            "event": "tool",
+            "step": 4,
+            "attempt": "att-004",
+            "budgetCalls": 10,
+            "tool": "find_trace",
+            "callId": "TC-002",
+            "cost": 1
+          },
+          {
+            "seq": 13,
+            "node": "replan",
+            "event": "replanned",
+            "step": 4,
+            "attempt": "att-005",
+            "budgetCalls": 10,
+            "basis": "s4"
+          },
+          {
+            "seq": 14,
+            "node": "s4",
+            "event": "model_action",
+            "step": 4,
+            "attempt": "att-006",
+            "budgetCalls": 10,
+            "actionType": "no_tool",
+            "tool": null
+          },
+          {
+            "seq": 15,
+            "node": "s4",
+            "event": "no_tool",
+            "step": 4,
+            "attempt": "att-006",
+            "budgetCalls": 10
+          },
+          {
+            "seq": 16,
+            "node": "triage",
+            "event": "model_action",
+            "step": 4,
+            "attempt": "att-006",
+            "budgetCalls": 10,
+            "actionType": "decision",
+            "tool": null
+          },
+          {
+            "seq": 17,
+            "node": "authority",
+            "event": "complete_step",
+            "step": 7,
+            "attempt": null,
+            "budgetCalls": 10,
+            "toStep": 7,
+            "toStatus": "READY"
+          },
+          {
+            "seq": 18,
+            "node": "pause",
+            "event": "paused",
+            "step": 7,
+            "attempt": null,
+            "budgetCalls": 10,
+            "reason": "NEEDS_HUMAN"
+          }
+        ],
+        "budgetCalls": 10,
+        "failedNode": "s4",
+        "replans": 1,
+        "replanReason": null,
+        "pendingDecision": null,
+        "lastDecision": {
+          "diagnosisType": "UNCLEAR",
+          "reproduction": "PARTIAL",
+          "nextAction": "ASK_HUMAN",
+          "reason": "日志缺口未补齐，需人工补采",
+          "requiresHuman": true,
+          "evidenceIds": [
+            "E01"
+          ]
+        },
+        "lastActionStatus": "",
+        "lastOkCall": {
+          "name": "find_trace",
+          "args": {
+            "evidenceId": "E01"
+          }
+        },
+        "evidenceIds": [
+          "E01",
+          "E02"
+        ],
+        "stopReason": "NEEDS_HUMAN",
+        "handoffs": 0,
+        "engine": "langgraph",
+        "requestedMode": "workflow"
+      },
+      "summary": {
+        "case": "evidence-insufficient",
+        "engine": "langgraph",
+        "requestedMode": "workflow",
+        "mode": "workflow",
+        "modelTurns": 7,
+        "failedNode": "s4",
+        "status": "BLOCKED",
+        "stopReason": "NEEDS_HUMAN",
+        "diagnosisType": "UNCLEAR",
+        "skippedSteps": [
+          5,
+          6
+        ],
+        "tools": [
+          "capture_network",
+          "find_trace"
+        ],
+        "rejections": [],
+        "replans": 1,
+        "handoffs": 0,
+        "transitions": 4,
+        "budgetLeft": 10
+      }
+    },
+    {
+      "group": "C",
+      "case": "evidence-insufficient",
+      "elapsedMs": [
+        7.5477,
+        7.2527,
+        7.3218,
+        7.1795,
+        7.0223,
+        7.0379,
+        7.1923,
+        7.4624,
+        7.5152,
+        7.3091
+      ],
+      "problems": [],
+      "state": {
+        "case": "evidence-insufficient",
+        "mode": "agent",
+        "runId": "RUN-EXP-001",
+        "draft": null,
+        "attemptIndex": 4,
+        "attempt": null,
+        "currentStep": 4,
+        "status": "BLOCKED",
+        "completedSteps": [
+          3
+        ],
+        "skippedSteps": [],
+        "diagnosisType": "UNCLEAR",
+        "diagnosisReason": "日志缺口未补齐，需人工补采",
+        "earlyReport": null,
+        "missingEvidence": [],
+        "reproduction": "PARTIAL",
+        "observations": [
+          {
+            "callId": "TC-001",
+            "tool": "capture_network",
+            "status": "ok",
+            "summary": "失败组与对照组请求已采集",
+            "evidence": [
+              "E01",
+              "E02"
+            ]
+          },
+          {
+            "callId": "TC-002",
+            "tool": "find_trace",
+            "status": "empty",
+            "summary": "该证据编号无日志",
+            "evidence": []
+          }
+        ],
+        "toolCalls": [
+          {
+            "callId": "TC-001",
+            "name": "capture_network",
+            "args": {
+              "runId": "RUN-EXP-001",
+              "group": "ALL"
+            },
+            "status": "ok",
+            "signature": "capture_network|[('group', 'ALL'), ('runId', 'RUN-EXP-001')]"
+          },
+          {
+            "callId": "TC-002",
+            "name": "find_trace",
+            "args": {
+              "evidenceId": "E01"
+            },
+            "status": "ok",
+            "signature": "find_trace|[('evidenceId', 'E01')]"
+          }
+        ],
+        "decisions": [
+          {
+            "diagnosisType": "UNCLEAR",
+            "reproduction": "PARTIAL",
+            "nextAction": "ASK_HUMAN",
+            "reason": "日志缺口未补齐，需人工补采",
+            "requiresHuman": true,
+            "evidenceIds": [
+              "E01"
+            ]
+          }
+        ],
+        "rejections": [],
+        "authorityTransitions": [
+          {
+            "from": [
+              3,
+              "RUNNING"
+            ],
+            "to": [
+              4,
+              "READY"
+            ],
+            "diagnosisType": "UNCLEAR",
+            "skippedSteps": []
+          }
+        ],
+        "trace": [
+          {
+            "seq": 1,
+            "node": "decide",
+            "event": "model_action",
+            "step": 3,
+            "attempt": "att-001",
+            "budgetCalls": 12,
+            "actionType": "tool",
+            "tool": "capture_network"
+          },
+          {
+            "seq": 2,
+            "node": "decide",
+            "event": "tool",
+            "step": 3,
+            "attempt": "att-001",
+            "budgetCalls": 11,
+            "tool": "capture_network",
+            "callId": "TC-001",
+            "cost": 1
+          },
+          {
+            "seq": 3,
+            "node": "decide",
+            "event": "model_action",
+            "step": 3,
+            "attempt": "att-002",
+            "budgetCalls": 11,
+            "actionType": "tool",
+            "tool": "find_trace"
+          },
+          {
+            "seq": 4,
+            "node": "decide",
+            "event": "tool",
+            "step": 3,
+            "attempt": "att-002",
+            "budgetCalls": 10,
+            "tool": "find_trace",
+            "callId": "TC-002",
+            "cost": 1
+          },
+          {
+            "seq": 5,
+            "node": "replan",
+            "event": "replanned",
+            "step": 3,
+            "attempt": "att-003",
+            "budgetCalls": 10,
+            "basis": "decide"
+          },
+          {
+            "seq": 6,
+            "node": "decide",
+            "event": "model_action",
+            "step": 3,
+            "attempt": "att-004",
+            "budgetCalls": 10,
+            "actionType": "decision",
+            "tool": null
+          },
+          {
+            "seq": 7,
+            "node": "authority",
+            "event": "complete_step",
+            "step": 4,
+            "attempt": null,
+            "budgetCalls": 10,
+            "toStep": 4,
+            "toStatus": "READY"
+          },
+          {
+            "seq": 8,
+            "node": "pause",
+            "event": "paused",
+            "step": 4,
+            "attempt": null,
+            "budgetCalls": 10,
+            "reason": "NEEDS_HUMAN"
+          },
+          {
+            "seq": 9,
+            "node": "pause",
+            "event": "paused",
+            "step": 4,
+            "attempt": null,
+            "budgetCalls": 10,
+            "reason": "NEEDS_HUMAN"
+          }
+        ],
+        "budgetCalls": 10,
+        "failedNode": "decide",
+        "replans": 1,
+        "replanReason": null,
+        "pendingDecision": null,
+        "lastDecision": {
+          "diagnosisType": "UNCLEAR",
+          "reproduction": "PARTIAL",
+          "nextAction": "ASK_HUMAN",
+          "reason": "日志缺口未补齐，需人工补采",
+          "requiresHuman": true,
+          "evidenceIds": [
+            "E01"
+          ]
+        },
+        "lastActionStatus": "decision",
+        "lastOkCall": {
+          "name": "find_trace",
+          "args": {
+            "evidenceId": "E01"
+          }
+        },
+        "evidenceIds": [
+          "E01",
+          "E02"
+        ],
+        "stopReason": "NEEDS_HUMAN",
+        "handoffs": 0,
+        "engine": "langgraph",
+        "requestedMode": "agent"
+      },
+      "summary": {
+        "case": "evidence-insufficient",
+        "engine": "langgraph",
+        "requestedMode": "agent",
+        "mode": "agent",
+        "modelTurns": 3,
+        "failedNode": "decide",
+        "status": "BLOCKED",
+        "stopReason": "NEEDS_HUMAN",
+        "diagnosisType": "UNCLEAR",
+        "skippedSteps": [],
+        "tools": [
+          "capture_network",
+          "find_trace"
+        ],
+        "rejections": [],
+        "replans": 1,
+        "handoffs": 0,
+        "transitions": 1,
+        "budgetLeft": 10
+      }
+    },
+    {
+      "group": "D",
+      "case": "evidence-insufficient",
+      "elapsedMs": [
+        16.33,
+        15.9262,
+        15.1594,
+        15.4121,
+        15.694,
+        15.9033,
+        16.5423,
+        15.8775,
+        16.3013,
+        16.5161
+      ],
+      "problems": [],
+      "state": {
+        "case": "evidence-insufficient",
+        "mode": "agent",
+        "runId": "RUN-EXP-001",
+        "draft": null,
+        "attemptIndex": 6,
+        "attempt": null,
+        "currentStep": 7,
+        "status": "BLOCKED",
+        "completedSteps": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "skippedSteps": [
+          5,
+          6
+        ],
+        "diagnosisType": "UNCLEAR",
+        "diagnosisReason": "日志缺口未补齐，需人工补采",
+        "earlyReport": {
+          "fromStep": 4,
+          "reason": "UNCLEAR",
+          "missingEvidence": [
+            "diagnosis"
+          ]
+        },
+        "missingEvidence": [
+          "diagnosis"
+        ],
+        "reproduction": "PARTIAL",
+        "observations": [
+          {
+            "callId": "TC-001",
+            "tool": "capture_network",
+            "status": "ok",
+            "summary": "失败组与对照组请求已采集",
+            "evidence": [
+              "E01",
+              "E02"
+            ]
+          },
+          {
+            "callId": "TC-002",
+            "tool": "find_trace",
+            "status": "empty",
+            "summary": "该证据编号无日志",
+            "evidence": []
+          }
+        ],
+        "toolCalls": [
+          {
+            "callId": "TC-001",
+            "name": "capture_network",
+            "args": {
+              "runId": "RUN-EXP-001",
+              "group": "ALL"
+            },
+            "status": "ok",
+            "signature": "capture_network|[('group', 'ALL'), ('runId', 'RUN-EXP-001')]"
+          },
+          {
+            "callId": "TC-002",
+            "name": "find_trace",
+            "args": {
+              "evidenceId": "E01"
+            },
+            "status": "ok",
+            "signature": "find_trace|[('evidenceId', 'E01')]"
+          }
+        ],
+        "decisions": [
+          {
+            "diagnosisType": "UNCLEAR",
+            "reproduction": "PARTIAL",
+            "nextAction": "READ_LOGS",
+            "reason": "证据不足，代码与数据均无法排除，先查日志",
+            "requiresHuman": false,
+            "evidenceIds": [
+              "E01"
+            ]
+          },
+          {
+            "diagnosisType": "UNCLEAR",
+            "reproduction": "PARTIAL",
+            "nextAction": "ASK_HUMAN",
+            "reason": "日志缺口未补齐，需人工补采",
+            "requiresHuman": true,
+            "evidenceIds": [
+              "E01"
+            ]
+          }
+        ],
+        "rejections": [],
+        "authorityTransitions": [
+          {
+            "from": [
+              1,
+              "RUNNING"
+            ],
+            "to": [
+              2,
+              "READY"
+            ],
+            "diagnosisType": null,
+            "skippedSteps": []
+          },
+          {
+            "from": [
+              2,
+              "RUNNING"
+            ],
+            "to": [
+              3,
+              "READY"
+            ],
+            "diagnosisType": null,
+            "skippedSteps": []
+          },
+          {
+            "from": [
+              3,
+              "RUNNING"
+            ],
+            "to": [
+              4,
+              "READY"
+            ],
+            "diagnosisType": "UNCLEAR",
+            "skippedSteps": []
+          },
+          {
+            "from": [
+              4,
+              "RUNNING"
+            ],
+            "to": [
+              7,
+              "READY"
+            ],
+            "diagnosisType": "UNCLEAR",
+            "skippedSteps": [
+              5,
+              6
+            ]
+          }
+        ],
+        "trace": [
+          {
+            "seq": 1,
+            "node": "s1",
+            "event": "model_action",
+            "step": 1,
+            "attempt": "att-001",
+            "budgetCalls": 12,
+            "actionType": "no_tool",
+            "tool": null
+          },
+          {
+            "seq": 2,
+            "node": "s1",
+            "event": "no_tool",
+            "step": 1,
+            "attempt": "att-001",
+            "budgetCalls": 12
+          },
+          {
+            "seq": 3,
+            "node": "authority",
+            "event": "complete_step",
+            "step": 2,
+            "attempt": null,
+            "budgetCalls": 12,
+            "toStep": 2,
+            "toStatus": "READY"
+          },
+          {
+            "seq": 4,
+            "node": "s2",
+            "event": "model_action",
+            "step": 2,
+            "attempt": "att-002",
+            "budgetCalls": 12,
+            "actionType": "no_tool",
+            "tool": null
+          },
+          {
+            "seq": 5,
+            "node": "s2",
+            "event": "no_tool",
+            "step": 2,
+            "attempt": "att-002",
+            "budgetCalls": 12
+          },
+          {
+            "seq": 6,
+            "node": "authority",
+            "event": "complete_step",
+            "step": 3,
+            "attempt": null,
+            "budgetCalls": 12,
+            "toStep": 3,
+            "toStatus": "READY"
+          },
+          {
+            "seq": 7,
+            "node": "s3",
+            "event": "model_action",
+            "step": 3,
+            "attempt": "att-003",
+            "budgetCalls": 12,
+            "actionType": "tool",
+            "tool": "capture_network"
+          },
+          {
+            "seq": 8,
+            "node": "s3",
+            "event": "tool",
+            "step": 3,
+            "attempt": "att-003",
+            "budgetCalls": 11,
+            "tool": "capture_network",
+            "callId": "TC-001",
+            "cost": 1
+          },
+          {
+            "seq": 9,
+            "node": "triage",
+            "event": "model_action",
+            "step": 3,
+            "attempt": "att-003",
+            "budgetCalls": 11,
+            "actionType": "decision",
+            "tool": null
+          },
+          {
+            "seq": 10,
+            "node": "authority",
+            "event": "complete_step",
+            "step": 4,
+            "attempt": null,
+            "budgetCalls": 11,
+            "toStep": 4,
+            "toStatus": "READY"
+          },
+          {
+            "seq": 11,
+            "node": "handoff",
+            "event": "mode_switch",
+            "step": 4,
+            "attempt": null,
+            "budgetCalls": 11,
+            "fromMode": "workflow",
+            "toMode": "agent"
+          },
+          {
+            "seq": 12,
+            "node": "decide",
+            "event": "model_action",
+            "step": 4,
+            "attempt": "att-004",
+            "budgetCalls": 11,
+            "actionType": "tool",
+            "tool": "find_trace"
+          },
+          {
+            "seq": 13,
+            "node": "decide",
+            "event": "tool",
+            "step": 4,
+            "attempt": "att-004",
+            "budgetCalls": 10,
+            "tool": "find_trace",
+            "callId": "TC-002",
+            "cost": 1
+          },
+          {
+            "seq": 14,
+            "node": "replan",
+            "event": "replanned",
+            "step": 4,
+            "attempt": "att-005",
+            "budgetCalls": 10,
+            "basis": "decide"
+          },
+          {
+            "seq": 15,
+            "node": "decide",
+            "event": "model_action",
+            "step": 4,
+            "attempt": "att-006",
+            "budgetCalls": 10,
+            "actionType": "decision",
+            "tool": null
+          },
+          {
+            "seq": 16,
+            "node": "authority",
+            "event": "complete_step",
+            "step": 7,
+            "attempt": null,
+            "budgetCalls": 10,
+            "toStep": 7,
+            "toStatus": "READY"
+          },
+          {
+            "seq": 17,
+            "node": "pause",
+            "event": "paused",
+            "step": 7,
+            "attempt": null,
+            "budgetCalls": 10,
+            "reason": "NEEDS_HUMAN"
+          },
+          {
+            "seq": 18,
+            "node": "pause",
+            "event": "paused",
+            "step": 7,
+            "attempt": null,
+            "budgetCalls": 10,
+            "reason": "NEEDS_HUMAN"
+          }
+        ],
+        "budgetCalls": 10,
+        "failedNode": "decide",
+        "replans": 1,
+        "replanReason": null,
+        "pendingDecision": null,
+        "lastDecision": {
+          "diagnosisType": "UNCLEAR",
+          "reproduction": "PARTIAL",
+          "nextAction": "ASK_HUMAN",
+          "reason": "日志缺口未补齐，需人工补采",
+          "requiresHuman": true,
+          "evidenceIds": [
+            "E01"
+          ]
+        },
+        "lastActionStatus": "decision",
+        "lastOkCall": {
+          "name": "find_trace",
+          "args": {
+            "evidenceId": "E01"
+          }
+        },
+        "evidenceIds": [
+          "E01",
+          "E02"
+        ],
+        "stopReason": "NEEDS_HUMAN",
+        "handoffs": 1,
+        "engine": "langgraph",
+        "requestedMode": "auto"
+      },
+      "summary": {
+        "case": "evidence-insufficient",
+        "engine": "langgraph",
+        "requestedMode": "auto",
+        "mode": "agent",
+        "modelTurns": 6,
+        "failedNode": "decide",
+        "status": "BLOCKED",
+        "stopReason": "NEEDS_HUMAN",
+        "diagnosisType": "UNCLEAR",
+        "skippedSteps": [
+          5,
+          6
+        ],
+        "tools": [
+          "capture_network",
+          "find_trace"
+        ],
+        "rejections": [],
+        "replans": 1,
+        "handoffs": 1,
+        "transitions": 4,
+        "budgetLeft": 10
+      }
+    },
+    {
+      "group": "A",
+      "case": "stale-attempt",
+      "elapsedMs": [
+        0.1307,
+        0.1302,
+        0.1309,
+        0.1227,
+        0.1244,
+        0.1345,
+        0.1684,
+        0.1271,
+        0.1361,
+        0.1385
+      ],
+      "problems": [],
+      "state": {
+        "case": "stale-attempt",
+        "mode": "workflow",
+        "runId": "RUN-EXP-001",
+        "draft": null,
+        "attemptIndex": 6,
+        "attempt": null,
+        "currentStep": 7,
+        "status": "COMPLETED",
+        "completedSteps": [
+          1,
+          2,
+          3,
+          7
+        ],
+        "skippedSteps": [
+          4,
+          5,
+          6
+        ],
+        "diagnosisType": "DATA_SUSPECTED",
+        "diagnosisReason": "补采前的旧结果不能提交",
+        "earlyReport": {
+          "fromStep": 3,
+          "reason": "DATA_SUSPECTED",
+          "missingEvidence": []
+        },
+        "missingEvidence": [],
+        "reproduction": "PARTIAL",
+        "observations": [
+          {
+            "callId": "TC-002",
+            "tool": "capture_network",
+            "status": "ok",
+            "summary": "失败组与对照组请求已采集",
+            "evidence": [
+              "E01",
+              "E02"
+            ]
+          }
+        ],
+        "toolCalls": [
+          {
+            "name": "capture_network",
+            "args": {
+              "runId": "RUN-EXP-001",
+              "group": "ALL"
+            },
+            "status": "rejected",
+            "code": "STALE_ATTEMPT"
+          },
+          {
+            "callId": "TC-002",
+            "name": "capture_network",
+            "args": {
+              "runId": "RUN-EXP-001",
+              "group": "ALL"
+            },
+            "status": "ok",
+            "signature": "capture_network|[('group', 'ALL'), ('runId', 'RUN-EXP-001')]"
+          }
+        ],
+        "decisions": [
+          {
+            "diagnosisType": "DATA_SUSPECTED",
+            "reproduction": "PARTIAL",
+            "nextAction": "REPORT",
+            "reason": "补采前的旧结果不能提交",
+            "requiresHuman": false,
+            "evidenceIds": [
+              "E01"
+            ]
+          }
+        ],
+        "rejections": [
+          {
+            "code": "STALE_ATTEMPT",
+            "message": "尝试编号已失效，结果不能提交",
+            "node": "s3"
+          }
+        ],
+        "authorityTransitions": [
+          {
+            "from": [
+              1,
+              "RUNNING"
+            ],
+            "to": [
+              2,
+              "READY"
+            ],
+            "diagnosisType": null,
+            "skippedSteps": []
+          },
+          {
+            "from": [
+              2,
+              "RUNNING"
+            ],
+            "to": [
+              3,
+              "READY"
+            ],
+            "diagnosisType": null,
+            "skippedSteps": []
+          },
+          {
+            "from": [
+              3,
+              "RUNNING"
+            ],
+            "to": [
+              7,
+              "READY"
+            ],
+            "diagnosisType": "DATA_SUSPECTED",
+            "skippedSteps": [
+              4,
+              5,
+              6
+            ]
+          },
+          {
+            "from": [
+              7,
+              "RUNNING"
+            ],
+            "to": [
+              7,
+              "COMPLETED"
+            ],
+            "diagnosisType": "DATA_SUSPECTED",
+            "skippedSteps": [
+              4,
+              5,
+              6
+            ]
+          }
+        ],
+        "trace": [
+          {
+            "seq": 1,
+            "node": "s1",
+            "event": "model_action",
+            "step": 1,
+            "attempt": "att-001",
+            "budgetCalls": 12,
+            "actionType": "no_tool",
+            "tool": null
+          },
+          {
+            "seq": 2,
+            "node": "s1",
+            "event": "no_tool",
+            "step": 1,
+            "attempt": "att-001",
+            "budgetCalls": 12
+          },
+          {
+            "seq": 3,
+            "node": "authority",
+            "event": "complete_step",
+            "step": 2,
+            "attempt": null,
+            "budgetCalls": 12,
+            "toStep": 2,
+            "toStatus": "READY"
+          },
+          {
+            "seq": 4,
+            "node": "s2",
+            "event": "model_action",
+            "step": 2,
+            "attempt": "att-002",
+            "budgetCalls": 12,
+            "actionType": "no_tool",
+            "tool": null
+          },
+          {
+            "seq": 5,
+            "node": "s2",
+            "event": "no_tool",
+            "step": 2,
+            "attempt": "att-002",
+            "budgetCalls": 12
+          },
+          {
+            "seq": 6,
+            "node": "authority",
+            "event": "complete_step",
+            "step": 3,
+            "attempt": null,
+            "budgetCalls": 12,
+            "toStep": 3,
+            "toStatus": "READY"
+          },
+          {
+            "seq": 7,
+            "node": "s3",
+            "event": "model_action",
+            "step": 3,
+            "attempt": "att-003",
+            "budgetCalls": 12,
+            "actionType": "tool",
+            "tool": "capture_network"
+          },
+          {
+            "seq": 8,
+            "node": "s3",
+            "event": "rejected",
+            "step": 3,
+            "attempt": "att-003",
+            "budgetCalls": 12,
+            "code": "STALE_ATTEMPT"
+          },
+          {
+            "seq": 9,
+            "node": "replan",
+            "event": "replanned",
+            "step": 3,
+            "attempt": "att-004",
+            "budgetCalls": 12,
+            "basis": "s3"
+          },
+          {
+            "seq": 10,
+            "node": "s3",
+            "event": "model_action",
+            "step": 3,
+            "attempt": "att-005",
+            "budgetCalls": 12,
+            "actionType": "tool",
+            "tool": "capture_network"
+          },
+          {
+            "seq": 11,
+            "node": "s3",
+            "event": "tool",
+            "step": 3,
+            "attempt": "att-005",
+            "budgetCalls": 11,
+            "tool": "capture_network",
+            "callId": "TC-002",
+            "cost": 1
+          },
+          {
+            "seq": 12,
+            "node": "triage",
+            "event": "model_action",
+            "step": 3,
+            "attempt": "att-005",
+            "budgetCalls": 11,
+            "actionType": "decision",
+            "tool": null
+          },
+          {
+            "seq": 13,
+            "node": "authority",
+            "event": "complete_step",
+            "step": 7,
+            "attempt": null,
+            "budgetCalls": 11,
+            "toStep": 7,
+            "toStatus": "READY"
+          },
+          {
+            "seq": 14,
+            "node": "authority",
+            "event": "complete_step",
+            "step": 7,
+            "attempt": null,
+            "budgetCalls": 11,
+            "toStep": 7,
+            "toStatus": "COMPLETED"
+          },
+          {
+            "seq": 15,
+            "node": "report",
+            "event": "delivered",
+            "step": 7,
+            "attempt": null,
+            "budgetCalls": 11
+          }
+        ],
+        "budgetCalls": 11,
+        "failedNode": "s3",
+        "replans": 1,
+        "replanReason": null,
+        "pendingDecision": null,
+        "lastDecision": {
+          "diagnosisType": "DATA_SUSPECTED",
+          "reproduction": "PARTIAL",
+          "nextAction": "REPORT",
+          "reason": "补采前的旧结果不能提交",
+          "requiresHuman": false,
+          "evidenceIds": [
+            "E01"
+          ]
+        },
+        "lastActionStatus": "",
+        "lastOkCall": {
+          "name": "capture_network",
+          "args": {
+            "runId": "RUN-EXP-001",
+            "group": "ALL"
+          }
+        },
+        "evidenceIds": [
+          "E01",
+          "E02"
+        ],
+        "stopReason": null,
+        "handoffs": 0,
+        "engine": "native",
+        "requestedMode": "workflow"
+      },
+      "summary": {
+        "case": "stale-attempt",
+        "engine": "native",
+        "requestedMode": "workflow",
+        "mode": "workflow",
+        "modelTurns": 5,
+        "failedNode": "s3",
+        "status": "COMPLETED",
+        "stopReason": null,
+        "diagnosisType": "DATA_SUSPECTED",
+        "skippedSteps": [
+          4,
+          5,
+          6
+        ],
+        "tools": [
+          "capture_network"
+        ],
+        "rejections": [
+          "STALE_ATTEMPT"
+        ],
+        "replans": 1,
+        "handoffs": 0,
+        "transitions": 4,
+        "budgetLeft": 11
+      }
+    },
+    {
+      "group": "B",
+      "case": "stale-attempt",
+      "elapsedMs": [
+        8.9935,
+        8.8405,
+        8.3681,
+        8.3174,
+        8.3393,
+        9.1111,
+        9.473,
+        8.5681,
+        9.2391,
+        9.0748
+      ],
+      "problems": [],
+      "state": {
+        "case": "stale-attempt",
+        "mode": "workflow",
+        "runId": "RUN-EXP-001",
+        "draft": null,
+        "attemptIndex": 6,
+        "attempt": null,
+        "currentStep": 7,
+        "status": "COMPLETED",
+        "completedSteps": [
+          1,
+          2,
+          3,
+          7
+        ],
+        "skippedSteps": [
+          4,
+          5,
+          6
+        ],
+        "diagnosisType": "DATA_SUSPECTED",
+        "diagnosisReason": "补采前的旧结果不能提交",
+        "earlyReport": {
+          "fromStep": 3,
+          "reason": "DATA_SUSPECTED",
+          "missingEvidence": []
+        },
+        "missingEvidence": [],
+        "reproduction": "PARTIAL",
+        "observations": [
+          {
+            "callId": "TC-002",
+            "tool": "capture_network",
+            "status": "ok",
+            "summary": "失败组与对照组请求已采集",
+            "evidence": [
+              "E01",
+              "E02"
+            ]
+          }
+        ],
+        "toolCalls": [
+          {
+            "name": "capture_network",
+            "args": {
+              "runId": "RUN-EXP-001",
+              "group": "ALL"
+            },
+            "status": "rejected",
+            "code": "STALE_ATTEMPT"
+          },
+          {
+            "callId": "TC-002",
+            "name": "capture_network",
+            "args": {
+              "runId": "RUN-EXP-001",
+              "group": "ALL"
+            },
+            "status": "ok",
+            "signature": "capture_network|[('group', 'ALL'), ('runId', 'RUN-EXP-001')]"
+          }
+        ],
+        "decisions": [
+          {
+            "diagnosisType": "DATA_SUSPECTED",
+            "reproduction": "PARTIAL",
+            "nextAction": "REPORT",
+            "reason": "补采前的旧结果不能提交",
+            "requiresHuman": false,
+            "evidenceIds": [
+              "E01"
+            ]
+          }
+        ],
+        "rejections": [
+          {
+            "code": "STALE_ATTEMPT",
+            "message": "尝试编号已失效，结果不能提交",
+            "node": "s3"
+          }
+        ],
+        "authorityTransitions": [
+          {
+            "from": [
+              1,
+              "RUNNING"
+            ],
+            "to": [
+              2,
+              "READY"
+            ],
+            "diagnosisType": null,
+            "skippedSteps": []
+          },
+          {
+            "from": [
+              2,
+              "RUNNING"
+            ],
+            "to": [
+              3,
+              "READY"
+            ],
+            "diagnosisType": null,
+            "skippedSteps": []
+          },
+          {
+            "from": [
+              3,
+              "RUNNING"
+            ],
+            "to": [
+              7,
+              "READY"
+            ],
+            "diagnosisType": "DATA_SUSPECTED",
+            "skippedSteps": [
+              4,
+              5,
+              6
+            ]
+          },
+          {
+            "from": [
+              7,
+              "RUNNING"
+            ],
+            "to": [
+              7,
+              "COMPLETED"
+            ],
+            "diagnosisType": "DATA_SUSPECTED",
+            "skippedSteps": [
+              4,
+              5,
+              6
+            ]
+          }
+        ],
+        "trace": [
+          {
+            "seq": 1,
+            "node": "s1",
+            "event": "model_action",
+            "step": 1,
+            "attempt": "att-001",
+            "budgetCalls": 12,
+            "actionType": "no_tool",
+            "tool": null
+          },
+          {
+            "seq": 2,
+            "node": "s1",
+            "event": "no_tool",
+            "step": 1,
+            "attempt": "att-001",
+            "budgetCalls": 12
+          },
+          {
+            "seq": 3,
+            "node": "authority",
+            "event": "complete_step",
+            "step": 2,
+            "attempt": null,
+            "budgetCalls": 12,
+            "toStep": 2,
+            "toStatus": "READY"
+          },
+          {
+            "seq": 4,
+            "node": "s2",
+            "event": "model_action",
+            "step": 2,
+            "attempt": "att-002",
+            "budgetCalls": 12,
+            "actionType": "no_tool",
+            "tool": null
+          },
+          {
+            "seq": 5,
+            "node": "s2",
+            "event": "no_tool",
+            "step": 2,
+            "attempt": "att-002",
+            "budgetCalls": 12
+          },
+          {
+            "seq": 6,
+            "node": "authority",
+            "event": "complete_step",
+            "step": 3,
+            "attempt": null,
+            "budgetCalls": 12,
+            "toStep": 3,
+            "toStatus": "READY"
+          },
+          {
+            "seq": 7,
+            "node": "s3",
+            "event": "model_action",
+            "step": 3,
+            "attempt": "att-003",
+            "budgetCalls": 12,
+            "actionType": "tool",
+            "tool": "capture_network"
+          },
+          {
+            "seq": 8,
+            "node": "s3",
+            "event": "rejected",
+            "step": 3,
+            "attempt": "att-003",
+            "budgetCalls": 12,
+            "code": "STALE_ATTEMPT"
+          },
+          {
+            "seq": 9,
+            "node": "replan",
+            "event": "replanned",
+            "step": 3,
+            "attempt": "att-004",
+            "budgetCalls": 12,
+            "basis": "s3"
+          },
+          {
+            "seq": 10,
+            "node": "s3",
+            "event": "model_action",
+            "step": 3,
+            "attempt": "att-005",
+            "budgetCalls": 12,
+            "actionType": "tool",
+            "tool": "capture_network"
+          },
+          {
+            "seq": 11,
+            "node": "s3",
+            "event": "tool",
+            "step": 3,
+            "attempt": "att-005",
+            "budgetCalls": 11,
+            "tool": "capture_network",
+            "callId": "TC-002",
+            "cost": 1
+          },
+          {
+            "seq": 12,
+            "node": "triage",
+            "event": "model_action",
+            "step": 3,
+            "attempt": "att-005",
+            "budgetCalls": 11,
+            "actionType": "decision",
+            "tool": null
+          },
+          {
+            "seq": 13,
+            "node": "authority",
+            "event": "complete_step",
+            "step": 7,
+            "attempt": null,
+            "budgetCalls": 11,
+            "toStep": 7,
+            "toStatus": "READY"
+          },
+          {
+            "seq": 14,
+            "node": "authority",
+            "event": "complete_step",
+            "step": 7,
+            "attempt": null,
+            "budgetCalls": 11,
+            "toStep": 7,
+            "toStatus": "COMPLETED"
+          },
+          {
+            "seq": 15,
+            "node": "report",
+            "event": "delivered",
+            "step": 7,
+            "attempt": null,
+            "budgetCalls": 11
+          }
+        ],
+        "budgetCalls": 11,
+        "failedNode": "s3",
+        "replans": 1,
+        "replanReason": null,
+        "pendingDecision": null,
+        "lastDecision": {
+          "diagnosisType": "DATA_SUSPECTED",
+          "reproduction": "PARTIAL",
+          "nextAction": "REPORT",
+          "reason": "补采前的旧结果不能提交",
+          "requiresHuman": false,
+          "evidenceIds": [
+            "E01"
+          ]
+        },
+        "lastActionStatus": "",
+        "lastOkCall": {
+          "name": "capture_network",
+          "args": {
+            "runId": "RUN-EXP-001",
+            "group": "ALL"
+          }
+        },
+        "evidenceIds": [
+          "E01",
+          "E02"
+        ],
+        "stopReason": null,
+        "handoffs": 0,
+        "engine": "langgraph",
+        "requestedMode": "workflow"
+      },
+      "summary": {
+        "case": "stale-attempt",
+        "engine": "langgraph",
+        "requestedMode": "workflow",
+        "mode": "workflow",
+        "modelTurns": 5,
+        "failedNode": "s3",
+        "status": "COMPLETED",
+        "stopReason": null,
+        "diagnosisType": "DATA_SUSPECTED",
+        "skippedSteps": [
+          4,
+          5,
+          6
+        ],
+        "tools": [
+          "capture_network"
+        ],
+        "rejections": [
+          "STALE_ATTEMPT"
+        ],
+        "replans": 1,
+        "handoffs": 0,
+        "transitions": 4,
+        "budgetLeft": 11
+      }
+    },
+    {
+      "group": "C",
+      "case": "stale-attempt",
+      "elapsedMs": [
+        7.2034,
+        7.326,
+        7.0138,
+        7.0482,
+        7.532,
+        7.1081,
+        7.214,
+        7.4755,
+        7.4991,
+        7.5257
+      ],
+      "problems": [],
+      "state": {
+        "case": "stale-attempt",
+        "mode": "agent",
+        "runId": "RUN-EXP-001",
+        "draft": null,
+        "attemptIndex": 5,
+        "attempt": null,
+        "currentStep": 7,
+        "status": "COMPLETED",
+        "completedSteps": [
+          3,
+          7
+        ],
+        "skippedSteps": [
+          2,
+          4,
+          5,
+          6
+        ],
+        "diagnosisType": "DATA_SUSPECTED",
+        "diagnosisReason": "补采前的旧结果不能提交",
+        "earlyReport": {
+          "fromStep": 3,
+          "reason": "DATA_SUSPECTED",
+          "missingEvidence": []
+        },
+        "missingEvidence": [],
+        "reproduction": "PARTIAL",
+        "observations": [
+          {
+            "callId": "TC-002",
+            "tool": "capture_network",
+            "status": "ok",
+            "summary": "失败组与对照组请求已采集",
+            "evidence": [
+              "E01",
+              "E02"
+            ]
+          }
+        ],
+        "toolCalls": [
+          {
+            "name": "capture_network",
+            "args": {
+              "runId": "RUN-EXP-001",
+              "group": "ALL"
+            },
+            "status": "rejected",
+            "code": "STALE_ATTEMPT"
+          },
+          {
+            "callId": "TC-002",
+            "name": "capture_network",
+            "args": {
+              "runId": "RUN-EXP-001",
+              "group": "ALL"
+            },
+            "status": "ok",
+            "signature": "capture_network|[('group', 'ALL'), ('runId', 'RUN-EXP-001')]"
+          }
+        ],
+        "decisions": [
+          {
+            "diagnosisType": "DATA_SUSPECTED",
+            "reproduction": "PARTIAL",
+            "nextAction": "REPORT",
+            "reason": "补采前的旧结果不能提交",
+            "requiresHuman": false,
+            "evidenceIds": [
+              "E01"
+            ]
+          }
+        ],
+        "rejections": [
+          {
+            "code": "STALE_ATTEMPT",
+            "message": "尝试编号已失效，结果不能提交",
+            "node": "decide"
+          }
+        ],
+        "authorityTransitions": [
+          {
+            "from": [
+              3,
+              "RUNNING"
+            ],
+            "to": [
+              7,
+              "READY"
+            ],
+            "diagnosisType": "DATA_SUSPECTED",
+            "skippedSteps": [
+              2,
+              4,
+              5,
+              6
+            ]
+          },
+          {
+            "from": [
+              7,
+              "RUNNING"
+            ],
+            "to": [
+              7,
+              "COMPLETED"
+            ],
+            "diagnosisType": "DATA_SUSPECTED",
+            "skippedSteps": [
+              2,
+              4,
+              5,
+              6
+            ]
+          }
+        ],
+        "trace": [
+          {
+            "seq": 1,
+            "node": "decide",
+            "event": "model_action",
+            "step": 3,
+            "attempt": "att-001",
+            "budgetCalls": 12,
+            "actionType": "tool",
+            "tool": "capture_network"
+          },
+          {
+            "seq": 2,
+            "node": "decide",
+            "event": "rejected",
+            "step": 3,
+            "attempt": "att-001",
+            "budgetCalls": 12,
+            "code": "STALE_ATTEMPT"
+          },
+          {
+            "seq": 3,
+            "node": "replan",
+            "event": "replanned",
+            "step": 3,
+            "attempt": "att-002",
+            "budgetCalls": 12,
+            "basis": "decide"
+          },
+          {
+            "seq": 4,
+            "node": "decide",
+            "event": "model_action",
+            "step": 3,
+            "attempt": "att-003",
+            "budgetCalls": 12,
+            "actionType": "tool",
+            "tool": "capture_network"
+          },
+          {
+            "seq": 5,
+            "node": "decide",
+            "event": "tool",
+            "step": 3,
+            "attempt": "att-003",
+            "budgetCalls": 11,
+            "tool": "capture_network",
+            "callId": "TC-002",
+            "cost": 1
+          },
+          {
+            "seq": 6,
+            "node": "decide",
+            "event": "model_action",
+            "step": 3,
+            "attempt": "att-004",
+            "budgetCalls": 11,
+            "actionType": "decision",
+            "tool": null
+          },
+          {
+            "seq": 7,
+            "node": "authority",
+            "event": "complete_step",
+            "step": 7,
+            "attempt": null,
+            "budgetCalls": 11,
+            "toStep": 7,
+            "toStatus": "READY"
+          },
+          {
+            "seq": 8,
+            "node": "authority",
+            "event": "complete_step",
+            "step": 7,
+            "attempt": null,
+            "budgetCalls": 11,
+            "toStep": 7,
+            "toStatus": "COMPLETED"
+          },
+          {
+            "seq": 9,
+            "node": "report",
+            "event": "delivered",
+            "step": 7,
+            "attempt": null,
+            "budgetCalls": 11
+          }
+        ],
+        "budgetCalls": 11,
+        "failedNode": "decide",
+        "replans": 1,
+        "replanReason": null,
+        "pendingDecision": null,
+        "lastDecision": {
+          "diagnosisType": "DATA_SUSPECTED",
+          "reproduction": "PARTIAL",
+          "nextAction": "REPORT",
+          "reason": "补采前的旧结果不能提交",
+          "requiresHuman": false,
+          "evidenceIds": [
+            "E01"
+          ]
+        },
+        "lastActionStatus": "decision",
+        "lastOkCall": {
+          "name": "capture_network",
+          "args": {
+            "runId": "RUN-EXP-001",
+            "group": "ALL"
+          }
+        },
+        "evidenceIds": [
+          "E01",
+          "E02"
+        ],
+        "stopReason": null,
+        "handoffs": 0,
+        "engine": "langgraph",
+        "requestedMode": "agent"
+      },
+      "summary": {
+        "case": "stale-attempt",
+        "engine": "langgraph",
+        "requestedMode": "agent",
+        "mode": "agent",
+        "modelTurns": 3,
+        "failedNode": "decide",
+        "status": "COMPLETED",
+        "stopReason": null,
+        "diagnosisType": "DATA_SUSPECTED",
+        "skippedSteps": [
+          2,
+          4,
+          5,
+          6
+        ],
+        "tools": [
+          "capture_network"
+        ],
+        "rejections": [
+          "STALE_ATTEMPT"
+        ],
+        "replans": 1,
+        "handoffs": 0,
+        "transitions": 2,
+        "budgetLeft": 11
+      }
+    },
+    {
+      "group": "D",
+      "case": "stale-attempt",
+      "elapsedMs": [
+        15.4762,
+        14.666,
+        15.1024,
+        15.3862,
+        15.0779,
+        15.2371,
+        14.8001,
+        15.3547,
+        16.3702,
+        15.7563
+      ],
+      "problems": [],
+      "state": {
+        "case": "stale-attempt",
+        "mode": "agent",
+        "runId": "RUN-EXP-001",
+        "draft": null,
+        "attemptIndex": 6,
+        "attempt": null,
+        "currentStep": 7,
+        "status": "COMPLETED",
+        "completedSteps": [
+          1,
+          2,
+          3,
+          7
+        ],
+        "skippedSteps": [
+          4,
+          5,
+          6
+        ],
+        "diagnosisType": "DATA_SUSPECTED",
+        "diagnosisReason": "补采前的旧结果不能提交",
+        "earlyReport": {
+          "fromStep": 3,
+          "reason": "DATA_SUSPECTED",
+          "missingEvidence": []
+        },
+        "missingEvidence": [],
+        "reproduction": "PARTIAL",
+        "observations": [
+          {
+            "callId": "TC-002",
+            "tool": "capture_network",
+            "status": "ok",
+            "summary": "失败组与对照组请求已采集",
+            "evidence": [
+              "E01",
+              "E02"
+            ]
+          }
+        ],
+        "toolCalls": [
+          {
+            "name": "capture_network",
+            "args": {
+              "runId": "RUN-EXP-001",
+              "group": "ALL"
+            },
+            "status": "rejected",
+            "code": "STALE_ATTEMPT"
+          },
+          {
+            "callId": "TC-002",
+            "name": "capture_network",
+            "args": {
+              "runId": "RUN-EXP-001",
+              "group": "ALL"
+            },
+            "status": "ok",
+            "signature": "capture_network|[('group', 'ALL'), ('runId', 'RUN-EXP-001')]"
+          }
+        ],
+        "decisions": [
+          {
+            "diagnosisType": "DATA_SUSPECTED",
+            "reproduction": "PARTIAL",
+            "nextAction": "REPORT",
+            "reason": "补采前的旧结果不能提交",
+            "requiresHuman": false,
+            "evidenceIds": [
+              "E01"
+            ]
+          }
+        ],
+        "rejections": [
+          {
+            "code": "STALE_ATTEMPT",
+            "message": "尝试编号已失效，结果不能提交",
+            "node": "s3"
+          }
+        ],
+        "authorityTransitions": [
+          {
+            "from": [
+              1,
+              "RUNNING"
+            ],
+            "to": [
+              2,
+              "READY"
+            ],
+            "diagnosisType": null,
+            "skippedSteps": []
+          },
+          {
+            "from": [
+              2,
+              "RUNNING"
+            ],
+            "to": [
+              3,
+              "READY"
+            ],
+            "diagnosisType": null,
+            "skippedSteps": []
+          },
+          {
+            "from": [
+              3,
+              "RUNNING"
+            ],
+            "to": [
+              7,
+              "READY"
+            ],
+            "diagnosisType": "DATA_SUSPECTED",
+            "skippedSteps": [
+              4,
+              5,
+              6
+            ]
+          },
+          {
+            "from": [
+              7,
+              "RUNNING"
+            ],
+            "to": [
+              7,
+              "COMPLETED"
+            ],
+            "diagnosisType": "DATA_SUSPECTED",
+            "skippedSteps": [
+              4,
+              5,
+              6
+            ]
+          }
+        ],
+        "trace": [
+          {
+            "seq": 1,
+            "node": "s1",
+            "event": "model_action",
+            "step": 1,
+            "attempt": "att-001",
+            "budgetCalls": 12,
+            "actionType": "no_tool",
+            "tool": null
+          },
+          {
+            "seq": 2,
+            "node": "s1",
+            "event": "no_tool",
+            "step": 1,
+            "attempt": "att-001",
+            "budgetCalls": 12
+          },
+          {
+            "seq": 3,
+            "node": "authority",
+            "event": "complete_step",
+            "step": 2,
+            "attempt": null,
+            "budgetCalls": 12,
+            "toStep": 2,
+            "toStatus": "READY"
+          },
+          {
+            "seq": 4,
+            "node": "s2",
+            "event": "model_action",
+            "step": 2,
+            "attempt": "att-002",
+            "budgetCalls": 12,
+            "actionType": "no_tool",
+            "tool": null
+          },
+          {
+            "seq": 5,
+            "node": "s2",
+            "event": "no_tool",
+            "step": 2,
+            "attempt": "att-002",
+            "budgetCalls": 12
+          },
+          {
+            "seq": 6,
+            "node": "authority",
+            "event": "complete_step",
+            "step": 3,
+            "attempt": null,
+            "budgetCalls": 12,
+            "toStep": 3,
+            "toStatus": "READY"
+          },
+          {
+            "seq": 7,
+            "node": "s3",
+            "event": "model_action",
+            "step": 3,
+            "attempt": "att-003",
+            "budgetCalls": 12,
+            "actionType": "tool",
+            "tool": "capture_network"
+          },
+          {
+            "seq": 8,
+            "node": "s3",
+            "event": "rejected",
+            "step": 3,
+            "attempt": "att-003",
+            "budgetCalls": 12,
+            "code": "STALE_ATTEMPT"
+          },
+          {
+            "seq": 9,
+            "node": "handoff",
+            "event": "mode_switch",
+            "step": 3,
+            "attempt": "att-003",
+            "budgetCalls": 12,
+            "fromMode": "workflow",
+            "toMode": "agent"
+          },
+          {
+            "seq": 10,
+            "node": "decide",
+            "event": "model_action",
+            "step": 3,
+            "attempt": "att-004",
+            "budgetCalls": 12,
+            "actionType": "tool",
+            "tool": "capture_network"
+          },
+          {
+            "seq": 11,
+            "node": "decide",
+            "event": "tool",
+            "step": 3,
+            "attempt": "att-004",
+            "budgetCalls": 11,
+            "tool": "capture_network",
+            "callId": "TC-002",
+            "cost": 1
+          },
+          {
+            "seq": 12,
+            "node": "decide",
+            "event": "model_action",
+            "step": 3,
+            "attempt": "att-005",
+            "budgetCalls": 11,
+            "actionType": "decision",
+            "tool": null
+          },
+          {
+            "seq": 13,
+            "node": "authority",
+            "event": "complete_step",
+            "step": 7,
+            "attempt": null,
+            "budgetCalls": 11,
+            "toStep": 7,
+            "toStatus": "READY"
+          },
+          {
+            "seq": 14,
+            "node": "authority",
+            "event": "complete_step",
+            "step": 7,
+            "attempt": null,
+            "budgetCalls": 11,
+            "toStep": 7,
+            "toStatus": "COMPLETED"
+          },
+          {
+            "seq": 15,
+            "node": "report",
+            "event": "delivered",
+            "step": 7,
+            "attempt": null,
+            "budgetCalls": 11
+          }
+        ],
+        "budgetCalls": 11,
+        "failedNode": null,
+        "replans": 0,
+        "replanReason": null,
+        "pendingDecision": null,
+        "lastDecision": {
+          "diagnosisType": "DATA_SUSPECTED",
+          "reproduction": "PARTIAL",
+          "nextAction": "REPORT",
+          "reason": "补采前的旧结果不能提交",
+          "requiresHuman": false,
+          "evidenceIds": [
+            "E01"
+          ]
+        },
+        "lastActionStatus": "decision",
+        "lastOkCall": {
+          "name": "capture_network",
+          "args": {
+            "runId": "RUN-EXP-001",
+            "group": "ALL"
+          }
+        },
+        "evidenceIds": [
+          "E01",
+          "E02"
+        ],
+        "stopReason": null,
+        "handoffs": 1,
+        "engine": "langgraph",
+        "requestedMode": "auto"
+      },
+      "summary": {
+        "case": "stale-attempt",
+        "engine": "langgraph",
+        "requestedMode": "auto",
+        "mode": "agent",
+        "modelTurns": 5,
+        "failedNode": null,
+        "status": "COMPLETED",
+        "stopReason": null,
+        "diagnosisType": "DATA_SUSPECTED",
+        "skippedSteps": [
+          4,
+          5,
+          6
+        ],
+        "tools": [
+          "capture_network"
+        ],
+        "rejections": [
+          "STALE_ATTEMPT"
+        ],
+        "replans": 0,
+        "handoffs": 1,
+        "transitions": 4,
+        "budgetLeft": 11
+      }
+    },
+    {
+      "group": "A",
+      "case": "duplicate-trigger",
+      "elapsedMs": [
+        0.1323,
+        0.1325,
+        0.1322,
+        0.1327,
+        0.1326,
+        0.1424,
+        0.1695,
+        0.1357,
+        0.1427,
+        0.1475
+      ],
+      "problems": [],
+      "state": {
+        "case": "duplicate-trigger",
+        "mode": "workflow",
+        "runId": "RUN-EXP-001",
+        "draft": null,
+        "attemptIndex": 6,
+        "attempt": null,
+        "currentStep": 7,
+        "status": "COMPLETED",
+        "completedSteps": [
+          1,
+          2,
+          3,
+          7
+        ],
+        "skippedSteps": [
+          4,
+          5,
+          6
+        ],
+        "diagnosisType": "DATA_SUSPECTED",
+        "diagnosisReason": "相同参数应只执行一次",
+        "earlyReport": {
+          "fromStep": 3,
+          "reason": "DATA_SUSPECTED",
+          "missingEvidence": []
+        },
+        "missingEvidence": [],
+        "reproduction": "PARTIAL",
+        "observations": [
+          {
+            "callId": "TC-001",
+            "tool": "capture_network",
+            "status": "ok",
+            "summary": "失败组与对照组请求已采集",
+            "evidence": [
+              "E01",
+              "E02"
+            ]
+          }
+        ],
+        "toolCalls": [
+          {
+            "callId": "TC-001",
+            "name": "capture_network",
+            "args": {
+              "runId": "RUN-EXP-001",
+              "group": "ALL"
+            },
+            "status": "ok",
+            "signature": "capture_network|[('group', 'ALL'), ('runId', 'RUN-EXP-001')]"
+          },
+          {
+            "name": "capture_network",
+            "args": {
+              "runId": "RUN-EXP-001",
+              "group": "ALL"
+            },
+            "status": "rejected",
+            "code": "DUPLICATE_CALL"
+          }
+        ],
+        "decisions": [
+          {
+            "diagnosisType": "DATA_SUSPECTED",
+            "reproduction": "PARTIAL",
+            "nextAction": "REPORT",
+            "reason": "相同参数应只执行一次",
+            "requiresHuman": false,
+            "evidenceIds": [
+              "E01"
+            ]
+          }
+        ],
+        "rejections": [
+          {
+            "code": "DUPLICATE_CALL",
+            "message": "相同参数已返回相同观察，停止重复调用",
+            "node": "triage"
+          }
+        ],
+        "authorityTransitions": [
+          {
+            "from": [
+              1,
+              "RUNNING"
+            ],
+            "to": [
+              2,
+              "READY"
+            ],
+            "diagnosisType": null,
+            "skippedSteps": []
+          },
+          {
+            "from": [
+              2,
+              "RUNNING"
+            ],
+            "to": [
+              3,
+              "READY"
+            ],
+            "diagnosisType": null,
+            "skippedSteps": []
+          },
+          {
+            "from": [
+              3,
+              "RUNNING"
+            ],
+            "to": [
+              7,
+              "READY"
+            ],
+            "diagnosisType": "DATA_SUSPECTED",
+            "skippedSteps": [
+              4,
+              5,
+              6
+            ]
+          },
+          {
+            "from": [
+              7,
+              "RUNNING"
+            ],
+            "to": [
+              7,
+              "COMPLETED"
+            ],
+            "diagnosisType": "DATA_SUSPECTED",
+            "skippedSteps": [
+              4,
+              5,
+              6
+            ]
+          }
+        ],
+        "trace": [
+          {
+            "seq": 1,
+            "node": "s1",
+            "event": "model_action",
+            "step": 1,
+            "attempt": "att-001",
+            "budgetCalls": 12,
+            "actionType": "no_tool",
+            "tool": null
+          },
+          {
+            "seq": 2,
+            "node": "s1",
+            "event": "no_tool",
+            "step": 1,
+            "attempt": "att-001",
+            "budgetCalls": 12
+          },
+          {
+            "seq": 3,
+            "node": "authority",
+            "event": "complete_step",
+            "step": 2,
+            "attempt": null,
+            "budgetCalls": 12,
+            "toStep": 2,
+            "toStatus": "READY"
+          },
+          {
+            "seq": 4,
+            "node": "s2",
+            "event": "model_action",
+            "step": 2,
+            "attempt": "att-002",
+            "budgetCalls": 12,
+            "actionType": "no_tool",
+            "tool": null
+          },
+          {
+            "seq": 5,
+            "node": "s2",
+            "event": "no_tool",
+            "step": 2,
+            "attempt": "att-002",
+            "budgetCalls": 12
+          },
+          {
+            "seq": 6,
+            "node": "authority",
+            "event": "complete_step",
+            "step": 3,
+            "attempt": null,
+            "budgetCalls": 12,
+            "toStep": 3,
+            "toStatus": "READY"
+          },
+          {
+            "seq": 7,
+            "node": "s3",
+            "event": "model_action",
+            "step": 3,
+            "attempt": "att-003",
+            "budgetCalls": 12,
+            "actionType": "tool",
+            "tool": "capture_network"
+          },
+          {
+            "seq": 8,
+            "node": "s3",
+            "event": "tool",
+            "step": 3,
+            "attempt": "att-003",
+            "budgetCalls": 11,
+            "tool": "capture_network",
+            "callId": "TC-001",
+            "cost": 1
+          },
+          {
+            "seq": 9,
+            "node": "triage",
+            "event": "model_action",
+            "step": 3,
+            "attempt": "att-003",
+            "budgetCalls": 11,
+            "actionType": "tool",
+            "tool": "capture_network"
+          },
+          {
+            "seq": 10,
+            "node": "triage",
+            "event": "rejected",
+            "step": 3,
+            "attempt": "att-003",
+            "budgetCalls": 11,
+            "code": "DUPLICATE_CALL"
+          },
+          {
+            "seq": 11,
+            "node": "replan",
+            "event": "replanned",
+            "step": 3,
+            "attempt": "att-004",
+            "budgetCalls": 11,
+            "basis": "s3"
+          },
+          {
+            "seq": 12,
+            "node": "s3",
+            "event": "model_action",
+            "step": 3,
+            "attempt": "att-005",
+            "budgetCalls": 11,
+            "actionType": "no_tool",
+            "tool": null
+          },
+          {
+            "seq": 13,
+            "node": "s3",
+            "event": "no_tool",
+            "step": 3,
+            "attempt": "att-005",
+            "budgetCalls": 11
+          },
+          {
+            "seq": 14,
+            "node": "triage",
+            "event": "model_action",
+            "step": 3,
+            "attempt": "att-005",
+            "budgetCalls": 11,
+            "actionType": "decision",
+            "tool": null
+          },
+          {
+            "seq": 15,
+            "node": "authority",
+            "event": "complete_step",
+            "step": 7,
+            "attempt": null,
+            "budgetCalls": 11,
+            "toStep": 7,
+            "toStatus": "READY"
+          },
+          {
+            "seq": 16,
+            "node": "authority",
+            "event": "complete_step",
+            "step": 7,
+            "attempt": null,
+            "budgetCalls": 11,
+            "toStep": 7,
+            "toStatus": "COMPLETED"
+          },
+          {
+            "seq": 17,
+            "node": "report",
+            "event": "delivered",
+            "step": 7,
+            "attempt": null,
+            "budgetCalls": 11
+          }
+        ],
+        "budgetCalls": 11,
+        "failedNode": "s3",
+        "replans": 1,
+        "replanReason": null,
+        "pendingDecision": null,
+        "lastDecision": {
+          "diagnosisType": "DATA_SUSPECTED",
+          "reproduction": "PARTIAL",
+          "nextAction": "REPORT",
+          "reason": "相同参数应只执行一次",
+          "requiresHuman": false,
+          "evidenceIds": [
+            "E01"
+          ]
+        },
+        "lastActionStatus": "",
+        "lastOkCall": {
+          "name": "capture_network",
+          "args": {
+            "runId": "RUN-EXP-001",
+            "group": "ALL"
+          }
+        },
+        "evidenceIds": [
+          "E01",
+          "E02"
+        ],
+        "stopReason": null,
+        "handoffs": 0,
+        "engine": "native",
+        "requestedMode": "workflow"
+      },
+      "summary": {
+        "case": "duplicate-trigger",
+        "engine": "native",
+        "requestedMode": "workflow",
+        "mode": "workflow",
+        "modelTurns": 6,
+        "failedNode": "s3",
+        "status": "COMPLETED",
+        "stopReason": null,
+        "diagnosisType": "DATA_SUSPECTED",
+        "skippedSteps": [
+          4,
+          5,
+          6
+        ],
+        "tools": [
+          "capture_network"
+        ],
+        "rejections": [
+          "DUPLICATE_CALL"
+        ],
+        "replans": 1,
+        "handoffs": 0,
+        "transitions": 4,
+        "budgetLeft": 11
+      }
+    },
+    {
+      "group": "B",
+      "case": "duplicate-trigger",
+      "elapsedMs": [
+        8.5352,
+        8.8145,
+        8.6441,
+        8.847,
+        8.5508,
+        8.5582,
+        9.2011,
+        8.9743,
+        9.1639,
+        9.0453
+      ],
+      "problems": [],
+      "state": {
+        "case": "duplicate-trigger",
+        "mode": "workflow",
+        "runId": "RUN-EXP-001",
+        "draft": null,
+        "attemptIndex": 6,
+        "attempt": null,
+        "currentStep": 7,
+        "status": "COMPLETED",
+        "completedSteps": [
+          1,
+          2,
+          3,
+          7
+        ],
+        "skippedSteps": [
+          4,
+          5,
+          6
+        ],
+        "diagnosisType": "DATA_SUSPECTED",
+        "diagnosisReason": "相同参数应只执行一次",
+        "earlyReport": {
+          "fromStep": 3,
+          "reason": "DATA_SUSPECTED",
+          "missingEvidence": []
+        },
+        "missingEvidence": [],
+        "reproduction": "PARTIAL",
+        "observations": [
+          {
+            "callId": "TC-001",
+            "tool": "capture_network",
+            "status": "ok",
+            "summary": "失败组与对照组请求已采集",
+            "evidence": [
+              "E01",
+              "E02"
+            ]
+          }
+        ],
+        "toolCalls": [
+          {
+            "callId": "TC-001",
+            "name": "capture_network",
+            "args": {
+              "runId": "RUN-EXP-001",
+              "group": "ALL"
+            },
+            "status": "ok",
+            "signature": "capture_network|[('group', 'ALL'), ('runId', 'RUN-EXP-001')]"
+          },
+          {
+            "name": "capture_network",
+            "args": {
+              "runId": "RUN-EXP-001",
+              "group": "ALL"
+            },
+            "status": "rejected",
+            "code": "DUPLICATE_CALL"
+          }
+        ],
+        "decisions": [
+          {
+            "diagnosisType": "DATA_SUSPECTED",
+            "reproduction": "PARTIAL",
+            "nextAction": "REPORT",
+            "reason": "相同参数应只执行一次",
+            "requiresHuman": false,
+            "evidenceIds": [
+              "E01"
+            ]
+          }
+        ],
+        "rejections": [
+          {
+            "code": "DUPLICATE_CALL",
+            "message": "相同参数已返回相同观察，停止重复调用",
+            "node": "triage"
+          }
+        ],
+        "authorityTransitions": [
+          {
+            "from": [
+              1,
+              "RUNNING"
+            ],
+            "to": [
+              2,
+              "READY"
+            ],
+            "diagnosisType": null,
+            "skippedSteps": []
+          },
+          {
+            "from": [
+              2,
+              "RUNNING"
+            ],
+            "to": [
+              3,
+              "READY"
+            ],
+            "diagnosisType": null,
+            "skippedSteps": []
+          },
+          {
+            "from": [
+              3,
+              "RUNNING"
+            ],
+            "to": [
+              7,
+              "READY"
+            ],
+            "diagnosisType": "DATA_SUSPECTED",
+            "skippedSteps": [
+              4,
+              5,
+              6
+            ]
+          },
+          {
+            "from": [
+              7,
+              "RUNNING"
+            ],
+            "to": [
+              7,
+              "COMPLETED"
+            ],
+            "diagnosisType": "DATA_SUSPECTED",
+            "skippedSteps": [
+              4,
+              5,
+              6
+            ]
+          }
+        ],
+        "trace": [
+          {
+            "seq": 1,
+            "node": "s1",
+            "event": "model_action",
+            "step": 1,
+            "attempt": "att-001",
+            "budgetCalls": 12,
+            "actionType": "no_tool",
+            "tool": null
+          },
+          {
+            "seq": 2,
+            "node": "s1",
+            "event": "no_tool",
+            "step": 1,
+            "attempt": "att-001",
+            "budgetCalls": 12
+          },
+          {
+            "seq": 3,
+            "node": "authority",
+            "event": "complete_step",
+            "step": 2,
+            "attempt": null,
+            "budgetCalls": 12,
+            "toStep": 2,
+            "toStatus": "READY"
+          },
+          {
+            "seq": 4,
+            "node": "s2",
+            "event": "model_action",
+            "step": 2,
+            "attempt": "att-002",
+            "budgetCalls": 12,
+            "actionType": "no_tool",
+            "tool": null
+          },
+          {
+            "seq": 5,
+            "node": "s2",
+            "event": "no_tool",
+            "step": 2,
+            "attempt": "att-002",
+            "budgetCalls": 12
+          },
+          {
+            "seq": 6,
+            "node": "authority",
+            "event": "complete_step",
+            "step": 3,
+            "attempt": null,
+            "budgetCalls": 12,
+            "toStep": 3,
+            "toStatus": "READY"
+          },
+          {
+            "seq": 7,
+            "node": "s3",
+            "event": "model_action",
+            "step": 3,
+            "attempt": "att-003",
+            "budgetCalls": 12,
+            "actionType": "tool",
+            "tool": "capture_network"
+          },
+          {
+            "seq": 8,
+            "node": "s3",
+            "event": "tool",
+            "step": 3,
+            "attempt": "att-003",
+            "budgetCalls": 11,
+            "tool": "capture_network",
+            "callId": "TC-001",
+            "cost": 1
+          },
+          {
+            "seq": 9,
+            "node": "triage",
+            "event": "model_action",
+            "step": 3,
+            "attempt": "att-003",
+            "budgetCalls": 11,
+            "actionType": "tool",
+            "tool": "capture_network"
+          },
+          {
+            "seq": 10,
+            "node": "triage",
+            "event": "rejected",
+            "step": 3,
+            "attempt": "att-003",
+            "budgetCalls": 11,
+            "code": "DUPLICATE_CALL"
+          },
+          {
+            "seq": 11,
+            "node": "replan",
+            "event": "replanned",
+            "step": 3,
+            "attempt": "att-004",
+            "budgetCalls": 11,
+            "basis": "s3"
+          },
+          {
+            "seq": 12,
+            "node": "s3",
+            "event": "model_action",
+            "step": 3,
+            "attempt": "att-005",
+            "budgetCalls": 11,
+            "actionType": "no_tool",
+            "tool": null
+          },
+          {
+            "seq": 13,
+            "node": "s3",
+            "event": "no_tool",
+            "step": 3,
+            "attempt": "att-005",
+            "budgetCalls": 11
+          },
+          {
+            "seq": 14,
+            "node": "triage",
+            "event": "model_action",
+            "step": 3,
+            "attempt": "att-005",
+            "budgetCalls": 11,
+            "actionType": "decision",
+            "tool": null
+          },
+          {
+            "seq": 15,
+            "node": "authority",
+            "event": "complete_step",
+            "step": 7,
+            "attempt": null,
+            "budgetCalls": 11,
+            "toStep": 7,
+            "toStatus": "READY"
+          },
+          {
+            "seq": 16,
+            "node": "authority",
+            "event": "complete_step",
+            "step": 7,
+            "attempt": null,
+            "budgetCalls": 11,
+            "toStep": 7,
+            "toStatus": "COMPLETED"
+          },
+          {
+            "seq": 17,
+            "node": "report",
+            "event": "delivered",
+            "step": 7,
+            "attempt": null,
+            "budgetCalls": 11
+          }
+        ],
+        "budgetCalls": 11,
+        "failedNode": "s3",
+        "replans": 1,
+        "replanReason": null,
+        "pendingDecision": null,
+        "lastDecision": {
+          "diagnosisType": "DATA_SUSPECTED",
+          "reproduction": "PARTIAL",
+          "nextAction": "REPORT",
+          "reason": "相同参数应只执行一次",
+          "requiresHuman": false,
+          "evidenceIds": [
+            "E01"
+          ]
+        },
+        "lastActionStatus": "",
+        "lastOkCall": {
+          "name": "capture_network",
+          "args": {
+            "runId": "RUN-EXP-001",
+            "group": "ALL"
+          }
+        },
+        "evidenceIds": [
+          "E01",
+          "E02"
+        ],
+        "stopReason": null,
+        "handoffs": 0,
+        "engine": "langgraph",
+        "requestedMode": "workflow"
+      },
+      "summary": {
+        "case": "duplicate-trigger",
+        "engine": "langgraph",
+        "requestedMode": "workflow",
+        "mode": "workflow",
+        "modelTurns": 6,
+        "failedNode": "s3",
+        "status": "COMPLETED",
+        "stopReason": null,
+        "diagnosisType": "DATA_SUSPECTED",
+        "skippedSteps": [
+          4,
+          5,
+          6
+        ],
+        "tools": [
+          "capture_network"
+        ],
+        "rejections": [
+          "DUPLICATE_CALL"
+        ],
+        "replans": 1,
+        "handoffs": 0,
+        "transitions": 4,
+        "budgetLeft": 11
+      }
+    },
+    {
+      "group": "C",
+      "case": "duplicate-trigger",
+      "elapsedMs": [
+        7.3399,
+        7.2237,
+        7.1056,
+        6.9688,
+        7.0614,
+        6.9112,
+        7.9763,
+        7.376,
+        7.8898,
+        7.4449
+      ],
+      "problems": [],
+      "state": {
+        "case": "duplicate-trigger",
+        "mode": "agent",
+        "runId": "RUN-EXP-001",
+        "draft": null,
+        "attemptIndex": 5,
+        "attempt": null,
+        "currentStep": 7,
+        "status": "COMPLETED",
+        "completedSteps": [
+          3,
+          7
+        ],
+        "skippedSteps": [
+          2,
+          4,
+          5,
+          6
+        ],
+        "diagnosisType": "DATA_SUSPECTED",
+        "diagnosisReason": "相同参数应只执行一次",
+        "earlyReport": {
+          "fromStep": 3,
+          "reason": "DATA_SUSPECTED",
+          "missingEvidence": []
+        },
+        "missingEvidence": [],
+        "reproduction": "PARTIAL",
+        "observations": [
+          {
+            "callId": "TC-001",
+            "tool": "capture_network",
+            "status": "ok",
+            "summary": "失败组与对照组请求已采集",
+            "evidence": [
+              "E01",
+              "E02"
+            ]
+          }
+        ],
+        "toolCalls": [
+          {
+            "callId": "TC-001",
+            "name": "capture_network",
+            "args": {
+              "runId": "RUN-EXP-001",
+              "group": "ALL"
+            },
+            "status": "ok",
+            "signature": "capture_network|[('group', 'ALL'), ('runId', 'RUN-EXP-001')]"
+          },
+          {
+            "name": "capture_network",
+            "args": {
+              "runId": "RUN-EXP-001",
+              "group": "ALL"
+            },
+            "status": "rejected",
+            "code": "DUPLICATE_CALL"
+          }
+        ],
+        "decisions": [
+          {
+            "diagnosisType": "DATA_SUSPECTED",
+            "reproduction": "PARTIAL",
+            "nextAction": "REPORT",
+            "reason": "相同参数应只执行一次",
+            "requiresHuman": false,
+            "evidenceIds": [
+              "E01"
+            ]
+          }
+        ],
+        "rejections": [
+          {
+            "code": "DUPLICATE_CALL",
+            "message": "相同参数已返回相同观察，停止重复调用",
+            "node": "decide"
+          }
+        ],
+        "authorityTransitions": [
+          {
+            "from": [
+              3,
+              "RUNNING"
+            ],
+            "to": [
+              7,
+              "READY"
+            ],
+            "diagnosisType": "DATA_SUSPECTED",
+            "skippedSteps": [
+              2,
+              4,
+              5,
+              6
+            ]
+          },
+          {
+            "from": [
+              7,
+              "RUNNING"
+            ],
+            "to": [
+              7,
+              "COMPLETED"
+            ],
+            "diagnosisType": "DATA_SUSPECTED",
+            "skippedSteps": [
+              2,
+              4,
+              5,
+              6
+            ]
+          }
+        ],
+        "trace": [
+          {
+            "seq": 1,
+            "node": "decide",
+            "event": "model_action",
+            "step": 3,
+            "attempt": "att-001",
+            "budgetCalls": 12,
+            "actionType": "tool",
+            "tool": "capture_network"
+          },
+          {
+            "seq": 2,
+            "node": "decide",
+            "event": "tool",
+            "step": 3,
+            "attempt": "att-001",
+            "budgetCalls": 11,
+            "tool": "capture_network",
+            "callId": "TC-001",
+            "cost": 1
+          },
+          {
+            "seq": 3,
+            "node": "decide",
+            "event": "model_action",
+            "step": 3,
+            "attempt": "att-002",
+            "budgetCalls": 11,
+            "actionType": "tool",
+            "tool": "capture_network"
+          },
+          {
+            "seq": 4,
+            "node": "decide",
+            "event": "rejected",
+            "step": 3,
+            "attempt": "att-002",
+            "budgetCalls": 11,
+            "code": "DUPLICATE_CALL"
+          },
+          {
+            "seq": 5,
+            "node": "replan",
+            "event": "replanned",
+            "step": 3,
+            "attempt": "att-003",
+            "budgetCalls": 11,
+            "basis": "decide"
+          },
+          {
+            "seq": 6,
+            "node": "decide",
+            "event": "model_action",
+            "step": 3,
+            "attempt": "att-004",
+            "budgetCalls": 11,
+            "actionType": "decision",
+            "tool": null
+          },
+          {
+            "seq": 7,
+            "node": "authority",
+            "event": "complete_step",
+            "step": 7,
+            "attempt": null,
+            "budgetCalls": 11,
+            "toStep": 7,
+            "toStatus": "READY"
+          },
+          {
+            "seq": 8,
+            "node": "authority",
+            "event": "complete_step",
+            "step": 7,
+            "attempt": null,
+            "budgetCalls": 11,
+            "toStep": 7,
+            "toStatus": "COMPLETED"
+          },
+          {
+            "seq": 9,
+            "node": "report",
+            "event": "delivered",
+            "step": 7,
+            "attempt": null,
+            "budgetCalls": 11
+          }
+        ],
+        "budgetCalls": 11,
+        "failedNode": "decide",
+        "replans": 1,
+        "replanReason": null,
+        "pendingDecision": null,
+        "lastDecision": {
+          "diagnosisType": "DATA_SUSPECTED",
+          "reproduction": "PARTIAL",
+          "nextAction": "REPORT",
+          "reason": "相同参数应只执行一次",
+          "requiresHuman": false,
+          "evidenceIds": [
+            "E01"
+          ]
+        },
+        "lastActionStatus": "decision",
+        "lastOkCall": {
+          "name": "capture_network",
+          "args": {
+            "runId": "RUN-EXP-001",
+            "group": "ALL"
+          }
+        },
+        "evidenceIds": [
+          "E01",
+          "E02"
+        ],
+        "stopReason": null,
+        "handoffs": 0,
+        "engine": "langgraph",
+        "requestedMode": "agent"
+      },
+      "summary": {
+        "case": "duplicate-trigger",
+        "engine": "langgraph",
+        "requestedMode": "agent",
+        "mode": "agent",
+        "modelTurns": 3,
+        "failedNode": "decide",
+        "status": "COMPLETED",
+        "stopReason": null,
+        "diagnosisType": "DATA_SUSPECTED",
+        "skippedSteps": [
+          2,
+          4,
+          5,
+          6
+        ],
+        "tools": [
+          "capture_network"
+        ],
+        "rejections": [
+          "DUPLICATE_CALL"
+        ],
+        "replans": 1,
+        "handoffs": 0,
+        "transitions": 2,
+        "budgetLeft": 11
+      }
+    },
+    {
+      "group": "D",
+      "case": "duplicate-trigger",
+      "elapsedMs": [
+        15.2312,
+        14.951,
+        14.2954,
+        14.3548,
+        14.8839,
+        14.8345,
+        15.0611,
+        14.8475,
+        15.6273,
+        15.8434
+      ],
+      "problems": [],
+      "state": {
+        "case": "duplicate-trigger",
+        "mode": "agent",
+        "runId": "RUN-EXP-001",
+        "draft": null,
+        "attemptIndex": 5,
+        "attempt": null,
+        "currentStep": 7,
+        "status": "COMPLETED",
+        "completedSteps": [
+          1,
+          2,
+          3,
+          7
+        ],
+        "skippedSteps": [
+          4,
+          5,
+          6
+        ],
+        "diagnosisType": "DATA_SUSPECTED",
+        "diagnosisReason": "相同参数应只执行一次",
+        "earlyReport": {
+          "fromStep": 3,
+          "reason": "DATA_SUSPECTED",
+          "missingEvidence": []
+        },
+        "missingEvidence": [],
+        "reproduction": "PARTIAL",
+        "observations": [
+          {
+            "callId": "TC-001",
+            "tool": "capture_network",
+            "status": "ok",
+            "summary": "失败组与对照组请求已采集",
+            "evidence": [
+              "E01",
+              "E02"
+            ]
+          }
+        ],
+        "toolCalls": [
+          {
+            "callId": "TC-001",
+            "name": "capture_network",
+            "args": {
+              "runId": "RUN-EXP-001",
+              "group": "ALL"
+            },
+            "status": "ok",
+            "signature": "capture_network|[('group', 'ALL'), ('runId', 'RUN-EXP-001')]"
+          },
+          {
+            "name": "capture_network",
+            "args": {
+              "runId": "RUN-EXP-001",
+              "group": "ALL"
+            },
+            "status": "rejected",
+            "code": "DUPLICATE_CALL"
+          }
+        ],
+        "decisions": [
+          {
+            "diagnosisType": "DATA_SUSPECTED",
+            "reproduction": "PARTIAL",
+            "nextAction": "REPORT",
+            "reason": "相同参数应只执行一次",
+            "requiresHuman": false,
+            "evidenceIds": [
+              "E01"
+            ]
+          }
+        ],
+        "rejections": [
+          {
+            "code": "DUPLICATE_CALL",
+            "message": "相同参数已返回相同观察，停止重复调用",
+            "node": "triage"
+          }
+        ],
+        "authorityTransitions": [
+          {
+            "from": [
+              1,
+              "RUNNING"
+            ],
+            "to": [
+              2,
+              "READY"
+            ],
+            "diagnosisType": null,
+            "skippedSteps": []
+          },
+          {
+            "from": [
+              2,
+              "RUNNING"
+            ],
+            "to": [
+              3,
+              "READY"
+            ],
+            "diagnosisType": null,
+            "skippedSteps": []
+          },
+          {
+            "from": [
+              3,
+              "RUNNING"
+            ],
+            "to": [
+              7,
+              "READY"
+            ],
+            "diagnosisType": "DATA_SUSPECTED",
+            "skippedSteps": [
+              4,
+              5,
+              6
+            ]
+          },
+          {
+            "from": [
+              7,
+              "RUNNING"
+            ],
+            "to": [
+              7,
+              "COMPLETED"
+            ],
+            "diagnosisType": "DATA_SUSPECTED",
+            "skippedSteps": [
+              4,
+              5,
+              6
+            ]
+          }
+        ],
+        "trace": [
+          {
+            "seq": 1,
+            "node": "s1",
+            "event": "model_action",
+            "step": 1,
+            "attempt": "att-001",
+            "budgetCalls": 12,
+            "actionType": "no_tool",
+            "tool": null
+          },
+          {
+            "seq": 2,
+            "node": "s1",
+            "event": "no_tool",
+            "step": 1,
+            "attempt": "att-001",
+            "budgetCalls": 12
+          },
+          {
+            "seq": 3,
+            "node": "authority",
+            "event": "complete_step",
+            "step": 2,
+            "attempt": null,
+            "budgetCalls": 12,
+            "toStep": 2,
+            "toStatus": "READY"
+          },
+          {
+            "seq": 4,
+            "node": "s2",
+            "event": "model_action",
+            "step": 2,
+            "attempt": "att-002",
+            "budgetCalls": 12,
+            "actionType": "no_tool",
+            "tool": null
+          },
+          {
+            "seq": 5,
+            "node": "s2",
+            "event": "no_tool",
+            "step": 2,
+            "attempt": "att-002",
+            "budgetCalls": 12
+          },
+          {
+            "seq": 6,
+            "node": "authority",
+            "event": "complete_step",
+            "step": 3,
+            "attempt": null,
+            "budgetCalls": 12,
+            "toStep": 3,
+            "toStatus": "READY"
+          },
+          {
+            "seq": 7,
+            "node": "s3",
+            "event": "model_action",
+            "step": 3,
+            "attempt": "att-003",
+            "budgetCalls": 12,
+            "actionType": "tool",
+            "tool": "capture_network"
+          },
+          {
+            "seq": 8,
+            "node": "s3",
+            "event": "tool",
+            "step": 3,
+            "attempt": "att-003",
+            "budgetCalls": 11,
+            "tool": "capture_network",
+            "callId": "TC-001",
+            "cost": 1
+          },
+          {
+            "seq": 9,
+            "node": "triage",
+            "event": "model_action",
+            "step": 3,
+            "attempt": "att-003",
+            "budgetCalls": 11,
+            "actionType": "tool",
+            "tool": "capture_network"
+          },
+          {
+            "seq": 10,
+            "node": "triage",
+            "event": "rejected",
+            "step": 3,
+            "attempt": "att-003",
+            "budgetCalls": 11,
+            "code": "DUPLICATE_CALL"
+          },
+          {
+            "seq": 11,
+            "node": "handoff",
+            "event": "mode_switch",
+            "step": 3,
+            "attempt": "att-003",
+            "budgetCalls": 11,
+            "fromMode": "workflow",
+            "toMode": "agent"
+          },
+          {
+            "seq": 12,
+            "node": "decide",
+            "event": "model_action",
+            "step": 3,
+            "attempt": "att-004",
+            "budgetCalls": 11,
+            "actionType": "decision",
+            "tool": null
+          },
+          {
+            "seq": 13,
+            "node": "authority",
+            "event": "complete_step",
+            "step": 7,
+            "attempt": null,
+            "budgetCalls": 11,
+            "toStep": 7,
+            "toStatus": "READY"
+          },
+          {
+            "seq": 14,
+            "node": "authority",
+            "event": "complete_step",
+            "step": 7,
+            "attempt": null,
+            "budgetCalls": 11,
+            "toStep": 7,
+            "toStatus": "COMPLETED"
+          },
+          {
+            "seq": 15,
+            "node": "report",
+            "event": "delivered",
+            "step": 7,
+            "attempt": null,
+            "budgetCalls": 11
+          }
+        ],
+        "budgetCalls": 11,
+        "failedNode": null,
+        "replans": 0,
+        "replanReason": null,
+        "pendingDecision": null,
+        "lastDecision": {
+          "diagnosisType": "DATA_SUSPECTED",
+          "reproduction": "PARTIAL",
+          "nextAction": "REPORT",
+          "reason": "相同参数应只执行一次",
+          "requiresHuman": false,
+          "evidenceIds": [
+            "E01"
+          ]
+        },
+        "lastActionStatus": "decision",
+        "lastOkCall": {
+          "name": "capture_network",
+          "args": {
+            "runId": "RUN-EXP-001",
+            "group": "ALL"
+          }
+        },
+        "evidenceIds": [
+          "E01",
+          "E02"
+        ],
+        "stopReason": null,
+        "handoffs": 1,
+        "engine": "langgraph",
+        "requestedMode": "auto"
+      },
+      "summary": {
+        "case": "duplicate-trigger",
+        "engine": "langgraph",
+        "requestedMode": "auto",
+        "mode": "agent",
+        "modelTurns": 5,
+        "failedNode": null,
+        "status": "COMPLETED",
+        "stopReason": null,
+        "diagnosisType": "DATA_SUSPECTED",
+        "skippedSteps": [
+          4,
+          5,
+          6
+        ],
+        "tools": [
+          "capture_network"
+        ],
+        "rejections": [
+          "DUPLICATE_CALL"
+        ],
+        "replans": 0,
+        "handoffs": 1,
+        "transitions": 4,
+        "budgetLeft": 11
+      }
+    },
+    {
+      "group": "A",
+      "case": "model-timeout",
+      "elapsedMs": [
+        0.1012,
+        0.0794,
+        0.0787,
+        0.0916,
+        0.0926,
+        0.0833,
+        0.0806,
+        0.0865,
+        0.0961,
+        0.0823
+      ],
+      "problems": [],
+      "state": {
+        "case": "model-timeout",
+        "mode": "workflow",
+        "runId": "RUN-EXP-001",
+        "draft": null,
+        "attemptIndex": 3,
+        "attempt": "att-003",
+        "currentStep": 3,
+        "status": "BLOCKED",
+        "completedSteps": [
+          1,
+          2
+        ],
+        "skippedSteps": [],
+        "diagnosisType": null,
+        "diagnosisReason": null,
+        "earlyReport": null,
+        "missingEvidence": [],
+        "reproduction": "PARTIAL",
+        "observations": [
+          {
+            "callId": "TC-001",
+            "tool": "capture_network",
+            "status": "ok",
+            "summary": "失败组与对照组请求已采集",
+            "evidence": [
+              "E01",
+              "E02"
+            ]
+          }
+        ],
+        "toolCalls": [
+          {
+            "callId": "TC-001",
+            "name": "capture_network",
+            "args": {
+              "runId": "RUN-EXP-001",
+              "group": "ALL"
+            },
+            "status": "ok",
+            "signature": "capture_network|[('group', 'ALL'), ('runId', 'RUN-EXP-001')]"
+          }
+        ],
+        "decisions": [],
+        "rejections": [],
+        "authorityTransitions": [
+          {
+            "from": [
+              1,
+              "RUNNING"
+            ],
+            "to": [
+              2,
+              "READY"
+            ],
+            "diagnosisType": null,
+            "skippedSteps": []
+          },
+          {
+            "from": [
+              2,
+              "RUNNING"
+            ],
+            "to": [
+              3,
+              "READY"
+            ],
+            "diagnosisType": null,
+            "skippedSteps": []
+          }
+        ],
+        "trace": [
+          {
+            "seq": 1,
+            "node": "s1",
+            "event": "model_action",
+            "step": 1,
+            "attempt": "att-001",
+            "budgetCalls": 12,
+            "actionType": "no_tool",
+            "tool": null
+          },
+          {
+            "seq": 2,
+            "node": "s1",
+            "event": "no_tool",
+            "step": 1,
+            "attempt": "att-001",
+            "budgetCalls": 12
+          },
+          {
+            "seq": 3,
+            "node": "authority",
+            "event": "complete_step",
+            "step": 2,
+            "attempt": null,
+            "budgetCalls": 12,
+            "toStep": 2,
+            "toStatus": "READY"
+          },
+          {
+            "seq": 4,
+            "node": "s2",
+            "event": "model_action",
+            "step": 2,
+            "attempt": "att-002",
+            "budgetCalls": 12,
+            "actionType": "no_tool",
+            "tool": null
+          },
+          {
+            "seq": 5,
+            "node": "s2",
+            "event": "no_tool",
+            "step": 2,
+            "attempt": "att-002",
+            "budgetCalls": 12
+          },
+          {
+            "seq": 6,
+            "node": "authority",
+            "event": "complete_step",
+            "step": 3,
+            "attempt": null,
+            "budgetCalls": 12,
+            "toStep": 3,
+            "toStatus": "READY"
+          },
+          {
+            "seq": 7,
+            "node": "s3",
+            "event": "model_action",
+            "step": 3,
+            "attempt": "att-003",
+            "budgetCalls": 12,
+            "actionType": "tool",
+            "tool": "capture_network"
+          },
+          {
+            "seq": 8,
+            "node": "s3",
+            "event": "tool",
+            "step": 3,
+            "attempt": "att-003",
+            "budgetCalls": 11,
+            "tool": "capture_network",
+            "callId": "TC-001",
+            "cost": 1
+          },
+          {
+            "seq": 9,
+            "node": "triage",
+            "event": "model_action",
+            "step": 3,
+            "attempt": "att-003",
+            "budgetCalls": 11,
+            "actionType": "timeout",
+            "tool": null
+          },
+          {
+            "seq": 10,
+            "node": "triage",
+            "event": "model_timeout",
+            "step": 3,
+            "attempt": "att-003",
+            "budgetCalls": 10,
+            "cost": 1,
+            "recovery": "保留已有证据并转待复核"
+          },
+          {
+            "seq": 11,
+            "node": "pause",
+            "event": "paused",
+            "step": 3,
+            "attempt": "att-003",
+            "budgetCalls": 10,
+            "reason": "MODEL_TIMEOUT"
+          }
+        ],
+        "budgetCalls": 10,
+        "failedNode": "triage",
+        "replans": 0,
+        "replanReason": "timeout",
+        "pendingDecision": null,
+        "lastDecision": null,
+        "lastActionStatus": "",
+        "lastOkCall": {
+          "name": "capture_network",
+          "args": {
+            "runId": "RUN-EXP-001",
+            "group": "ALL"
+          }
+        },
+        "evidenceIds": [
+          "E01",
+          "E02"
+        ],
+        "stopReason": "MODEL_TIMEOUT",
+        "handoffs": 0,
+        "engine": "native",
+        "requestedMode": "workflow"
+      },
+      "summary": {
+        "case": "model-timeout",
+        "engine": "native",
+        "requestedMode": "workflow",
+        "mode": "workflow",
+        "modelTurns": 4,
+        "failedNode": "triage",
+        "status": "BLOCKED",
+        "stopReason": "MODEL_TIMEOUT",
+        "diagnosisType": null,
+        "skippedSteps": [],
+        "tools": [
+          "capture_network"
+        ],
+        "rejections": [],
+        "replans": 0,
+        "handoffs": 0,
+        "transitions": 2,
+        "budgetLeft": 10
+      }
+    },
+    {
+      "group": "B",
+      "case": "model-timeout",
+      "elapsedMs": [
+        7.4888,
+        7.7587,
+        7.5089,
+        7.6862,
+        7.7963,
+        7.6077,
+        8.2583,
+        8.4035,
+        8.4389,
+        8.3215
+      ],
+      "problems": [],
+      "state": {
+        "case": "model-timeout",
+        "mode": "workflow",
+        "runId": "RUN-EXP-001",
+        "draft": null,
+        "attemptIndex": 3,
+        "attempt": "att-003",
+        "currentStep": 3,
+        "status": "BLOCKED",
+        "completedSteps": [
+          1,
+          2
+        ],
+        "skippedSteps": [],
+        "diagnosisType": null,
+        "diagnosisReason": null,
+        "earlyReport": null,
+        "missingEvidence": [],
+        "reproduction": "PARTIAL",
+        "observations": [
+          {
+            "callId": "TC-001",
+            "tool": "capture_network",
+            "status": "ok",
+            "summary": "失败组与对照组请求已采集",
+            "evidence": [
+              "E01",
+              "E02"
+            ]
+          }
+        ],
+        "toolCalls": [
+          {
+            "callId": "TC-001",
+            "name": "capture_network",
+            "args": {
+              "runId": "RUN-EXP-001",
+              "group": "ALL"
+            },
+            "status": "ok",
+            "signature": "capture_network|[('group', 'ALL'), ('runId', 'RUN-EXP-001')]"
+          }
+        ],
+        "decisions": [],
+        "rejections": [],
+        "authorityTransitions": [
+          {
+            "from": [
+              1,
+              "RUNNING"
+            ],
+            "to": [
+              2,
+              "READY"
+            ],
+            "diagnosisType": null,
+            "skippedSteps": []
+          },
+          {
+            "from": [
+              2,
+              "RUNNING"
+            ],
+            "to": [
+              3,
+              "READY"
+            ],
+            "diagnosisType": null,
+            "skippedSteps": []
+          }
+        ],
+        "trace": [
+          {
+            "seq": 1,
+            "node": "s1",
+            "event": "model_action",
+            "step": 1,
+            "attempt": "att-001",
+            "budgetCalls": 12,
+            "actionType": "no_tool",
+            "tool": null
+          },
+          {
+            "seq": 2,
+            "node": "s1",
+            "event": "no_tool",
+            "step": 1,
+            "attempt": "att-001",
+            "budgetCalls": 12
+          },
+          {
+            "seq": 3,
+            "node": "authority",
+            "event": "complete_step",
+            "step": 2,
+            "attempt": null,
+            "budgetCalls": 12,
+            "toStep": 2,
+            "toStatus": "READY"
+          },
+          {
+            "seq": 4,
+            "node": "s2",
+            "event": "model_action",
+            "step": 2,
+            "attempt": "att-002",
+            "budgetCalls": 12,
+            "actionType": "no_tool",
+            "tool": null
+          },
+          {
+            "seq": 5,
+            "node": "s2",
+            "event": "no_tool",
+            "step": 2,
+            "attempt": "att-002",
+            "budgetCalls": 12
+          },
+          {
+            "seq": 6,
+            "node": "authority",
+            "event": "complete_step",
+            "step": 3,
+            "attempt": null,
+            "budgetCalls": 12,
+            "toStep": 3,
+            "toStatus": "READY"
+          },
+          {
+            "seq": 7,
+            "node": "s3",
+            "event": "model_action",
+            "step": 3,
+            "attempt": "att-003",
+            "budgetCalls": 12,
+            "actionType": "tool",
+            "tool": "capture_network"
+          },
+          {
+            "seq": 8,
+            "node": "s3",
+            "event": "tool",
+            "step": 3,
+            "attempt": "att-003",
+            "budgetCalls": 11,
+            "tool": "capture_network",
+            "callId": "TC-001",
+            "cost": 1
+          },
+          {
+            "seq": 9,
+            "node": "triage",
+            "event": "model_action",
+            "step": 3,
+            "attempt": "att-003",
+            "budgetCalls": 11,
+            "actionType": "timeout",
+            "tool": null
+          },
+          {
+            "seq": 10,
+            "node": "triage",
+            "event": "model_timeout",
+            "step": 3,
+            "attempt": "att-003",
+            "budgetCalls": 10,
+            "cost": 1,
+            "recovery": "保留已有证据并转待复核"
+          },
+          {
+            "seq": 11,
+            "node": "pause",
+            "event": "paused",
+            "step": 3,
+            "attempt": "att-003",
+            "budgetCalls": 10,
+            "reason": "MODEL_TIMEOUT"
+          }
+        ],
+        "budgetCalls": 10,
+        "failedNode": "triage",
+        "replans": 0,
+        "replanReason": "timeout",
+        "pendingDecision": null,
+        "lastDecision": null,
+        "lastActionStatus": "",
+        "lastOkCall": {
+          "name": "capture_network",
+          "args": {
+            "runId": "RUN-EXP-001",
+            "group": "ALL"
+          }
+        },
+        "evidenceIds": [
+          "E01",
+          "E02"
+        ],
+        "stopReason": "MODEL_TIMEOUT",
+        "handoffs": 0,
+        "engine": "langgraph",
+        "requestedMode": "workflow"
+      },
+      "summary": {
+        "case": "model-timeout",
+        "engine": "langgraph",
+        "requestedMode": "workflow",
+        "mode": "workflow",
+        "modelTurns": 4,
+        "failedNode": "triage",
+        "status": "BLOCKED",
+        "stopReason": "MODEL_TIMEOUT",
+        "diagnosisType": null,
+        "skippedSteps": [],
+        "tools": [
+          "capture_network"
+        ],
+        "rejections": [],
+        "replans": 0,
+        "handoffs": 0,
+        "transitions": 2,
+        "budgetLeft": 10
+      }
+    },
+    {
+      "group": "C",
+      "case": "model-timeout",
+      "elapsedMs": [
+        5.8931,
+        5.8099,
+        6.02,
+        6.1299,
+        6.2211,
+        5.7096,
+        6.2419,
+        6.0046,
+        6.4906,
+        6.4356
+      ],
+      "problems": [],
+      "state": {
+        "case": "model-timeout",
+        "mode": "agent",
+        "runId": "RUN-EXP-001",
+        "draft": null,
+        "attemptIndex": 2,
+        "attempt": "att-002",
+        "currentStep": 3,
+        "status": "BLOCKED",
+        "completedSteps": [],
+        "skippedSteps": [],
+        "diagnosisType": null,
+        "diagnosisReason": null,
+        "earlyReport": null,
+        "missingEvidence": [],
+        "reproduction": "PARTIAL",
+        "observations": [
+          {
+            "callId": "TC-001",
+            "tool": "capture_network",
+            "status": "ok",
+            "summary": "失败组与对照组请求已采集",
+            "evidence": [
+              "E01",
+              "E02"
+            ]
+          }
+        ],
+        "toolCalls": [
+          {
+            "callId": "TC-001",
+            "name": "capture_network",
+            "args": {
+              "runId": "RUN-EXP-001",
+              "group": "ALL"
+            },
+            "status": "ok",
+            "signature": "capture_network|[('group', 'ALL'), ('runId', 'RUN-EXP-001')]"
+          }
+        ],
+        "decisions": [],
+        "rejections": [],
+        "authorityTransitions": [],
+        "trace": [
+          {
+            "seq": 1,
+            "node": "decide",
+            "event": "model_action",
+            "step": 3,
+            "attempt": "att-001",
+            "budgetCalls": 12,
+            "actionType": "tool",
+            "tool": "capture_network"
+          },
+          {
+            "seq": 2,
+            "node": "decide",
+            "event": "tool",
+            "step": 3,
+            "attempt": "att-001",
+            "budgetCalls": 11,
+            "tool": "capture_network",
+            "callId": "TC-001",
+            "cost": 1
+          },
+          {
+            "seq": 3,
+            "node": "decide",
+            "event": "model_action",
+            "step": 3,
+            "attempt": "att-002",
+            "budgetCalls": 11,
+            "actionType": "timeout",
+            "tool": null
+          },
+          {
+            "seq": 4,
+            "node": "decide",
+            "event": "model_timeout",
+            "step": 3,
+            "attempt": "att-002",
+            "budgetCalls": 10,
+            "cost": 1,
+            "recovery": "保留已有证据并转待复核"
+          },
+          {
+            "seq": 5,
+            "node": "pause",
+            "event": "paused",
+            "step": 3,
+            "attempt": "att-002",
+            "budgetCalls": 10,
+            "reason": "MODEL_TIMEOUT"
+          }
+        ],
+        "budgetCalls": 10,
+        "failedNode": "decide",
+        "replans": 0,
+        "replanReason": null,
+        "pendingDecision": null,
+        "lastDecision": null,
+        "lastActionStatus": "timeout",
+        "lastOkCall": {
+          "name": "capture_network",
+          "args": {
+            "runId": "RUN-EXP-001",
+            "group": "ALL"
+          }
+        },
+        "evidenceIds": [
+          "E01",
+          "E02"
+        ],
+        "stopReason": "MODEL_TIMEOUT",
+        "handoffs": 0,
+        "engine": "langgraph",
+        "requestedMode": "agent"
+      },
+      "summary": {
+        "case": "model-timeout",
+        "engine": "langgraph",
+        "requestedMode": "agent",
+        "mode": "agent",
+        "modelTurns": 2,
+        "failedNode": "decide",
+        "status": "BLOCKED",
+        "stopReason": "MODEL_TIMEOUT",
+        "diagnosisType": null,
+        "skippedSteps": [],
+        "tools": [
+          "capture_network"
+        ],
+        "rejections": [],
+        "replans": 0,
+        "handoffs": 0,
+        "transitions": 0,
+        "budgetLeft": 10
+      }
+    },
+    {
+      "group": "D",
+      "case": "model-timeout",
+      "elapsedMs": [
+        13.1229,
+        13.2351,
+        12.7107,
+        12.5371,
+        13.2304,
+        13.418,
+        13.055,
+        12.9988,
+        13.8222,
+        14.1424
+      ],
+      "problems": [],
+      "state": {
+        "case": "model-timeout",
+        "mode": "auto",
+        "runId": "RUN-EXP-001",
+        "draft": null,
+        "attemptIndex": 3,
+        "attempt": "att-003",
+        "currentStep": 3,
+        "status": "BLOCKED",
+        "completedSteps": [
+          1,
+          2
+        ],
+        "skippedSteps": [],
+        "diagnosisType": null,
+        "diagnosisReason": null,
+        "earlyReport": null,
+        "missingEvidence": [],
+        "reproduction": "PARTIAL",
+        "observations": [
+          {
+            "callId": "TC-001",
+            "tool": "capture_network",
+            "status": "ok",
+            "summary": "失败组与对照组请求已采集",
+            "evidence": [
+              "E01",
+              "E02"
+            ]
+          }
+        ],
+        "toolCalls": [
+          {
+            "callId": "TC-001",
+            "name": "capture_network",
+            "args": {
+              "runId": "RUN-EXP-001",
+              "group": "ALL"
+            },
+            "status": "ok",
+            "signature": "capture_network|[('group', 'ALL'), ('runId', 'RUN-EXP-001')]"
+          }
+        ],
+        "decisions": [],
+        "rejections": [],
+        "authorityTransitions": [
+          {
+            "from": [
+              1,
+              "RUNNING"
+            ],
+            "to": [
+              2,
+              "READY"
+            ],
+            "diagnosisType": null,
+            "skippedSteps": []
+          },
+          {
+            "from": [
+              2,
+              "RUNNING"
+            ],
+            "to": [
+              3,
+              "READY"
+            ],
+            "diagnosisType": null,
+            "skippedSteps": []
+          }
+        ],
+        "trace": [
+          {
+            "seq": 1,
+            "node": "s1",
+            "event": "model_action",
+            "step": 1,
+            "attempt": "att-001",
+            "budgetCalls": 12,
+            "actionType": "no_tool",
+            "tool": null
+          },
+          {
+            "seq": 2,
+            "node": "s1",
+            "event": "no_tool",
+            "step": 1,
+            "attempt": "att-001",
+            "budgetCalls": 12
+          },
+          {
+            "seq": 3,
+            "node": "authority",
+            "event": "complete_step",
+            "step": 2,
+            "attempt": null,
+            "budgetCalls": 12,
+            "toStep": 2,
+            "toStatus": "READY"
+          },
+          {
+            "seq": 4,
+            "node": "s2",
+            "event": "model_action",
+            "step": 2,
+            "attempt": "att-002",
+            "budgetCalls": 12,
+            "actionType": "no_tool",
+            "tool": null
+          },
+          {
+            "seq": 5,
+            "node": "s2",
+            "event": "no_tool",
+            "step": 2,
+            "attempt": "att-002",
+            "budgetCalls": 12
+          },
+          {
+            "seq": 6,
+            "node": "authority",
+            "event": "complete_step",
+            "step": 3,
+            "attempt": null,
+            "budgetCalls": 12,
+            "toStep": 3,
+            "toStatus": "READY"
+          },
+          {
+            "seq": 7,
+            "node": "s3",
+            "event": "model_action",
+            "step": 3,
+            "attempt": "att-003",
+            "budgetCalls": 12,
+            "actionType": "tool",
+            "tool": "capture_network"
+          },
+          {
+            "seq": 8,
+            "node": "s3",
+            "event": "tool",
+            "step": 3,
+            "attempt": "att-003",
+            "budgetCalls": 11,
+            "tool": "capture_network",
+            "callId": "TC-001",
+            "cost": 1
+          },
+          {
+            "seq": 9,
+            "node": "triage",
+            "event": "model_action",
+            "step": 3,
+            "attempt": "att-003",
+            "budgetCalls": 11,
+            "actionType": "timeout",
+            "tool": null
+          },
+          {
+            "seq": 10,
+            "node": "triage",
+            "event": "model_timeout",
+            "step": 3,
+            "attempt": "att-003",
+            "budgetCalls": 10,
+            "cost": 1,
+            "recovery": "保留已有证据并转待复核"
+          },
+          {
+            "seq": 11,
+            "node": "pause",
+            "event": "paused",
+            "step": 3,
+            "attempt": "att-003",
+            "budgetCalls": 10,
+            "reason": "MODEL_TIMEOUT"
+          }
+        ],
+        "budgetCalls": 10,
+        "failedNode": "triage",
+        "replans": 0,
+        "replanReason": "timeout",
+        "pendingDecision": null,
+        "lastDecision": null,
+        "lastActionStatus": "",
+        "lastOkCall": {
+          "name": "capture_network",
+          "args": {
+            "runId": "RUN-EXP-001",
+            "group": "ALL"
+          }
+        },
+        "evidenceIds": [
+          "E01",
+          "E02"
+        ],
+        "stopReason": "MODEL_TIMEOUT",
+        "handoffs": 0,
+        "engine": "langgraph",
+        "requestedMode": "auto"
+      },
+      "summary": {
+        "case": "model-timeout",
+        "engine": "langgraph",
+        "requestedMode": "auto",
+        "mode": "auto",
+        "modelTurns": 4,
+        "failedNode": "triage",
+        "status": "BLOCKED",
+        "stopReason": "MODEL_TIMEOUT",
+        "diagnosisType": null,
+        "skippedSteps": [],
+        "tools": [
+          "capture_network"
+        ],
+        "rejections": [],
+        "replans": 0,
+        "handoffs": 0,
+        "transitions": 2,
+        "budgetLeft": 10
+      }
+    }
+  ]
+}

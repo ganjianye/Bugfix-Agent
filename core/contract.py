@@ -6,15 +6,7 @@
 from __future__ import annotations
 
 import argparse
-import importlib.util
-from pathlib import Path
-
-ROOT = Path(__file__).resolve().parents[2]
-_spec = importlib.util.spec_from_file_location(
-    "bugfix_run_state", ROOT / "tools" / "run_state.py"
-)
-rs = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(rs)
+from tools import run_state as rs
 
 DIAGNOSES = rs.DIAGNOSES
 DECISION_ACTIONS = (
@@ -83,7 +75,7 @@ def allowed_tools(state):
 
 
 def validate_call(state, action, allowed=None):
-    """校验模型发起的工具请求，返回规范化参数；不通过则抛 Rejected。"""
+    """校验模型发起的工具请求，返回规范化参数。不通过则抛 Rejected。"""
     rs.require(action.get("type") == "tool", "动作类型必须是 tool")
     name = action.get("name")
     rs.require(isinstance(name, str), "工具名缺失")
@@ -118,7 +110,7 @@ def validate_call(state, action, allowed=None):
 
 
 def validate_decision(state, payload):
-    """校验模型提交的结构化判断；不合法则拒绝，不允许直接写 run.md。"""
+    """校验模型提交的结构化判断，禁止直接写 run.md。"""
     rs.require(isinstance(payload, dict), "判断必须是对象")
     for key in ("diagnosisType", "reason", "reproduction", "nextAction",
                 "evidenceIds", "requiresHuman"):

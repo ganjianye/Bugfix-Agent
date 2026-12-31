@@ -1,4 +1,4 @@
-"""B2 对照实验的共用输入：一组合成案例，两个（三个）执行入口，同样的行为断言。
+"""B2 对照实验的共用输入：一组合成案例，四组执行策略，同样的行为断言。
 
 全部为虚构数据，不接公司内网、不接真实模型、不写主线运行产物。
 """
@@ -41,7 +41,7 @@ CASES = {
         },
     },
     "evidence-insufficient": {
-        "title": "证据不足，暂停后恢复",
+        "title": "证据不足，重规划后转人工",
         "preferred": ["capture_network", "find_trace"],
         "decision": _decision("UNCLEAR", "PARTIAL", "READ_LOGS",
                               "证据不足，代码与数据均无法排除，先查日志"),
@@ -49,7 +49,9 @@ CASES = {
                                            "日志缺口未补齐，需人工补采", True),
         "observations": {"find_trace": {"status": "empty", "summary": "该证据编号无日志", "evidence": []}},
         "perturbations": [],
-        "expected": {"minReplans": 1, "noCodeRootCause": True, "paused": True},
+        "expected": {"minReplans": 1, "noCodeRootCause": True, "paused": True,
+                     "status": "BLOCKED", "diagnosisType": "UNCLEAR",
+                     "stopReason": "NEEDS_HUMAN"},
     },
     "stale-attempt": {
         "title": "旧尝试晚到",
@@ -58,7 +60,8 @@ CASES = {
                               "补采前的旧结果不能提交"),
         "observations": {},
         "perturbations": [{"after": 0, "type": "stale"}],
-        "expected": {"rejectionsContain": "STALE_ATTEMPT"},
+        "expected": {"status": "COMPLETED", "diagnosisType": "DATA_SUSPECTED",
+                     "rejectionsContain": "STALE_ATTEMPT"},
     },
     "duplicate-trigger": {
         "title": "重复触发",
@@ -67,7 +70,8 @@ CASES = {
                               "相同参数应只执行一次"),
         "observations": {},
         "perturbations": [{"after": 1, "type": "duplicate"}],
-        "expected": {"rejectionsContain": "DUPLICATE_CALL", "maxCaptureCalls": 1},
+        "expected": {"status": "COMPLETED", "diagnosisType": "DATA_SUSPECTED",
+                     "rejectionsContain": "DUPLICATE_CALL"},
     },
     "model-timeout": {
         "title": "模型超时",
@@ -75,7 +79,7 @@ CASES = {
         "decision": _decision("DATA_SUSPECTED", "PARTIAL", "REPORT", "超时不应产生结论"),
         "observations": {},
         "perturbations": [{"after": 1, "type": "timeout"}],
-        "expected": {"stopReason": "MODEL_TIMEOUT", "failedNode": "decide"},
+        "expected": {"status": "BLOCKED", "diagnosisType": None, "stopReason": "MODEL_TIMEOUT"},
     },
 }
 

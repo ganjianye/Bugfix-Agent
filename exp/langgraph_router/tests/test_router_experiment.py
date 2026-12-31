@@ -5,14 +5,12 @@ import sys
 import unittest
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
-import authority
-import contract
-import executor
-from fixtures import CASES
-from graphs import copy_state, initial_state
-from runner import MODES, check_case, run_case
+from core import authority, contract, executor
+from core.fixtures import CASES
+from core.nodes import copy_state, initial_state
+from exp.langgraph_router.runner import MODES, check_case, run_case
 
 
 class RouterExperimentTest(unittest.TestCase):

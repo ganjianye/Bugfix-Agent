@@ -1,21 +1,14 @@
-"""权威状态桥接：框架不写业务进度，只调用主线状态机的纯转换函数。
-
-LangGraph 的 checkpointer / state 只保存执行上下文（本实验的 RouterState）；
-分流、跳步、暂停、完成一律由 tools/run_state.py 的 complete_step 决定。
-"""
+"""桥接业务状态机。离线调度使用内存状态，推进和跳步调用主线 complete_step。"""
 from __future__ import annotations
 
-import itertools
-
-from contract import rs
-
-_ATTEMPTS = itertools.count(1)
+from .contract import rs
 
 
 def new_attempt(state):
     """开启一次新尝试，旧尝试编号随即失效。"""
     rs.require(state.get("status") != "COMPLETED", "已结束，不能重复执行")
-    state["attempt"] = "att-{0:03d}".format(next(_ATTEMPTS))
+    state["attemptIndex"] += 1
+    state["attempt"] = "att-{0:03d}".format(state["attemptIndex"])
     state["status"] = "RUNNING"
     return state["attempt"]
 
@@ -38,7 +31,10 @@ def trace(state, node, event, **extra):
 def advance(state):
     """固定步骤的推进：同样只调用主线的 complete_step，不另写进度。"""
     rs.require(state.get("status") == "RUNNING", "只有运行中的尝试可以推进")
-    before = (state["currentStep"], state["status"])
+    step = state["currentStep"]
+    if step not in state["completedSteps"]:
+        state["completedSteps"].append(step)
+    before = (step, state["status"])
     rs.complete_step(state)
     state.setdefault("authorityTransitions", []).append({
         "from": list(before), "to": [state["currentStep"], state["status"]],
@@ -65,14 +61,4 @@ def transition(state, decision):
     state["reproduction"] = decision["reproduction"]
     state["diagnosisType"] = decision["diagnosisType"]
     state["diagnosisReason"] = decision["reason"]
-    before = (state["currentStep"], state["status"])
-    rs.complete_step(state)
-    state.setdefault("authorityTransitions", []).append({
-        "from": list(before),
-        "to": [state["currentStep"], state["status"]],
-        "diagnosisType": decision["diagnosisType"],
-        "skippedSteps": list(state.get("skippedSteps", [])),
-    })
-    trace(state, "authority", "complete_step",
-          toStep=state["currentStep"], toStatus=state["status"])
-    return state
+    return advance(state)
