@@ -31,7 +31,12 @@ class RunStateTest(unittest.TestCase):
         self.initial = self.call("init", self.ticket)
         self.run = self.initial["run"]
         self.folder = Path(self.initial["directory"])
-        self.assertEqual(self.folder, self.root / "运行产物" / self.run)
+        self.assertRegex(self.initial["date"], r"^\d{4}-\d{2}-\d{2}$")
+        self.assertEqual(
+            self.folder,
+            self.root / "运行产物" / self.initial["date"] / "DEMO-001" / self.initial["runId"],
+        )
+        self.assertEqual(self.run, self.initial["date"] + "/DEMO-001/" + self.initial["runId"])
         self.state_path = self.folder / "run.md"
 
     def command(self, *args):
@@ -74,6 +79,37 @@ class RunStateTest(unittest.TestCase):
         self.finish(2)
         return self.finish(3, "--reproduction", reproduction,
                            "--diagnosis", kind, "--reason", "模拟对照差异")
+
+    def test_new_run_uses_date_folder(self):
+        run_id = self.initial["runId"]
+        self.assertEqual(
+            self.initial["date"],
+            "{0}-{1}-{2}".format(run_id[:4], run_id[4:6], run_id[6:8]),
+        )
+        self.assertTrue(self.state_path.is_file())
+
+    def test_short_run_reference_locates_date_folder(self):
+        short = "DEMO-001/" + self.initial["runId"]
+        self.assertEqual(self.call("status", short), self.initial)
+
+    def test_date_must_match_run_id(self):
+        wrong = "1999-01-01/DEMO-001/" + self.initial["runId"]
+        self.call("status", wrong, error="日期目录")
+
+    def test_legacy_flat_folder_stays_and_is_readable(self):
+        legacy = self.root / "运行产物" / "DEMO-001" / "20261201T000000Z-aaaaaaaaaaaa"
+        legacy.mkdir(parents=True)
+        state = self.module().parse_state_text(self.state_path.read_text(encoding="utf-8"))
+        state["runId"] = legacy.name
+        (legacy / "run.json").write_text(json.dumps(state, ensure_ascii=False), encoding="utf-8")
+        items = [item["run"] for item in self.call("list", "DEMO-001")]
+        self.assertIn("DEMO-001/" + legacy.name, items)
+        self.assertIn(self.run, items)
+        old = self.call("status", "DEMO-001/" + legacy.name)
+        self.assertEqual(old["run"], "DEMO-001/" + legacy.name)
+        self.assertEqual(Path(old["directory"]), legacy)
+        self.assertTrue((legacy / "run.md").is_file())
+        self.assertEqual(len(self.call("list", "DEMO-001")), 2)
 
     def test_resume_in_new_process(self):
         self.assertEqual((self.initial["currentStep"], self.initial["completedSteps"]), (2, [1]))

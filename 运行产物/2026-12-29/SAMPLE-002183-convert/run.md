@@ -273,6 +273,6 @@
       ]
     }
   ],
-  "_demoNote": "假数据：放在旧版扁平目录 SAMPLE-002183-convert/ 下供阅读。run_state.py 正式路径为 运行产物/<ticket>/<runId>/run.json，对本文件执行 status 会失败。"
+  "_demoNote": "假数据：归档在 运行产物/2026-12-29/SAMPLE-002183-convert/ 下供阅读。run_state.py 正式路径为 运行产物/<YYYY-MM-DD>/<ticket>/<runId>/run.md，对本文件执行 status 会失败。"
 }
 ```

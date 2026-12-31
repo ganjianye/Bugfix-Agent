@@ -18,7 +18,7 @@ description: >-
 | `步骤/` | 公用流程（只读执行，勿写入样本细节） |
 | `输入/ticket-template.json` | 工单模板 |
 | `输入/tickets/*.json` | 待跑工单 |
-| `运行产物/<ticket>/<runId>/run.md` | 单次运行状态及有效产物索引 |
+| `运行产物/<YYYY-MM-DD>/<ticket>/<runId>/run.md` | 单次运行状态及有效产物索引（日期取 runId 前缀的 UTC 日期；旧版 `<ticket>/<runId>` 仍可读） |
 | `prompts/定位诊断.md` | 写报告前必读 |
 | `设计文档/` | 背景设计，非执行步骤 |
 

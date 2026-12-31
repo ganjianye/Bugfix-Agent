@@ -54,7 +54,7 @@ Cursor / 大模型
         ↓ 按 SKILL.md、步骤说明和诊断提示词分析证据
 tools/run_state.py
         ↓ 核对运行和尝试编号，判断能否推进，登记证据
-运行产物/<ticket>/<runId>/
+运行产物/<YYYY-MM-DD>/<ticket>/<runId>/
         ├── run.md       当前进度、历史事件、已登记产物索引
         ├── .state.lock    单次状态操作的文件锁
         └── attempts/      按步骤和尝试编号隔离的工作目录

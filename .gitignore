@@ -14,8 +14,8 @@ __pycache__/
 _append_rule.py
 
 # 本地运行状态、尝试草稿和证据。保留已跟踪的旧样本。
-/运行产物/*/*/run.json
-/运行产物/*/*/.state.lock
-/运行产物/*/*/.state-*.tmp
-/运行产物/*/*/attempts/
-/运行产物/*/*/run.md
+/运行产物/**/run.json
+/运行产物/**/.state.lock
+/运行产物/**/.state-*.tmp
+/运行产物/**/attempts/
+/运行产物/**/run.md

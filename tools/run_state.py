@@ -31,6 +31,7 @@ FILES = {
     7: "07-定位报告.md",
 }
 PAUSED = {"BLOCKED", "NEEDS_RECAPTURE", "FAILED"}
+DATE_DIR = re.compile(r"\d{4}-\d{2}-\d{2}")
 DIAGNOSES = ("CODE_SUSPECTED", "DATA_SUSPECTED", "UNCLEAR")
 HINT = {
     "READY": "读取当前步骤说明，再用 begin --step 开始",
@@ -214,6 +215,57 @@ def has_run_file(folder):
     return (folder / RUN_FILE).is_file() or (folder / LEGACY_RUN_FILE).is_file()
 
 
+def run_date(run):
+    """目录日期取 runId 前缀的 UTC 日期（YYYY-MM-DD），保证目录与编号一致。"""
+    match = re.match(r"^(\d{4})(\d{2})(\d{2})T\d{6}Z-", run)
+    require(match is not None, "运行编号缺少日期前缀，无法定位日期目录")
+    return "{0}-{1}-{2}".format(*match.groups())
+
+
+def run_folders(ticket):
+    """新布局 日期/工单/运行 与旧布局 工单/运行 下的运行目录。"""
+    if not RUNS.is_dir():
+        return []
+    folders = []
+    legacy = RUNS / ticket
+    if legacy.is_dir():
+        folders.extend(sorted(p for p in legacy.iterdir() if p.is_dir()))
+    for day in sorted(RUNS.iterdir()):
+        if day.is_dir() and DATE_DIR.fullmatch(day.name):
+            tdir = day / ticket
+            if tdir.is_dir():
+                folders.extend(sorted(p for p in tdir.iterdir() if p.is_dir()))
+    return folders
+
+
+def locate(parts):
+    require(
+        len(parts) in (2, 3),
+        "运行标识格式应为 日期/工单编号/运行编号，或 工单编号/运行编号",
+    )
+    if len(parts) == 3:
+        day, ticket, run = parts
+        ticket, run = identifier(ticket), identifier(run)
+        require(
+            bool(DATE_DIR.fullmatch(day)) and day == run_date(run),
+            "日期目录应为 YYYY-MM-DD，且与运行编号前缀一致",
+        )
+        folder = inside(RUNS, RUNS / day / ticket / run)
+    else:
+        ticket, run = map(identifier, parts)
+        try:
+            folder = inside(RUNS, RUNS / run_date(run) / ticket / run)
+        except ValueError:
+            folder = None
+        if not (folder and has_run_file(folder)):
+            folder = inside(RUNS, RUNS / ticket / run)
+    require(
+        folder.parent.name == ticket and folder.name == run and has_run_file(folder),
+        "找不到对应状态。旧目录不可按文件名推断进度",
+    )
+    return folder
+
+
 def save(folder, state):
     payload = render_markdown(state)
     fd, name = tempfile.mkstemp(dir=folder, prefix=".state-", suffix=".tmp")
@@ -253,7 +305,7 @@ def lock(folder):
 def init(path):
     ticket, digest = load_ticket(path)
     run = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ-") + uuid.uuid4().hex[:12]
-    folder = inside(RUNS, RUNS / ticket / run)
+    folder = inside(RUNS, RUNS / run_date(run) / ticket / run)
     folder.mkdir(parents=True, exist_ok=False)
     state = {
         "schemaVersion": 1,
@@ -440,7 +492,7 @@ def parser():
     commands.add_parser("list").add_argument("ticket", type=identifier)
     for cmd in ("status", "begin", "done", "block", "fail", "retry", "report"):
         sub = commands.add_parser(cmd)
-        sub.add_argument("run", help="工单编号/运行编号")
+        sub.add_argument("run", help="日期/工单编号/运行编号，或 工单编号/运行编号")
         if cmd == "begin":
             sub.add_argument("--step", type=int, required=True)
         elif cmd != "status":
@@ -465,47 +517,44 @@ def parser():
 def main():
     args = parser().parse_args()
     if args.command == "list":
-        base = inside(RUNS, RUNS / args.ticket)
         items = []
         seen = set()
-        for pattern in ("*/" + RUN_FILE, "*/" + LEGACY_RUN_FILE):
-            for path in sorted(base.glob(pattern)):
-                if path.parent.name in seen:
-                    continue
-                seen.add(path.parent.name)
-                key = args.ticket + "/" + path.parent.name
-                try:
-                    state = parse_state_text(
-                        inside(base, path).read_text(encoding="utf-8-sig")
-                    )
-                    require(
-                        state["ticket"] == args.ticket
-                        and state["runId"] == path.parent.name,
-                        "编号不匹配",
-                    )
-                    items.append(
-                        {
-                            "run": key,
-                            "status": state["status"],
-                            "currentStep": state["currentStep"],
-                            "updatedAt": state["updatedAt"],
-                        }
-                    )
-                except (OSError, ValueError, KeyError, TypeError):
-                    items.append({"run": key, "status": "INVALID"})
+        for folder in run_folders(args.ticket):
+            if not has_run_file(folder):
+                continue
+            key = folder.relative_to(RUNS).as_posix()
+            if key in seen:
+                continue
+            seen.add(key)
+            path = folder / RUN_FILE
+            if not path.is_file():
+                path = folder / LEGACY_RUN_FILE
+            try:
+                state = parse_state_text(
+                    inside(folder, path).read_text(encoding="utf-8-sig")
+                )
+                require(
+                    state["ticket"] == args.ticket
+                    and state["runId"] == folder.name,
+                    "编号不匹配",
+                )
+                items.append(
+                    {
+                        "run": key,
+                        "status": state["status"],
+                        "currentStep": state["currentStep"],
+                        "updatedAt": state["updatedAt"],
+                    }
+                )
+            except (OSError, ValueError, KeyError, TypeError):
+                items.append({"run": key, "status": "INVALID"})
         print(json.dumps(items, ensure_ascii=False, indent=2))
         return
     if args.command == "init":
         folder, state = init(args.file)
     else:
         parts = args.run.replace("\\", "/").split("/")
-        require(len(parts) == 2, "运行标识格式应为 工单编号/运行编号")
-        ticket, run = map(identifier, parts)
-        folder = inside(RUNS, RUNS / ticket / run)
-        require(
-            folder.parent.name == ticket and folder.name == run and has_run_file(folder),
-            "找不到对应状态。旧目录不可按文件名推断进度",
-        )
+        folder = locate(parts)
         with lock(folder):
             state = restore(folder)
             if args.command != "status":
@@ -514,7 +563,8 @@ def main():
             elif (folder / LEGACY_RUN_FILE).is_file() and not (folder / RUN_FILE).is_file():
                 save(folder, state)
     info = {k: v for k, v in state.items() if k != "history"}
-    info["run"] = state["ticket"] + "/" + state["runId"]
+    info["run"] = folder.relative_to(RUNS).as_posix()
+    info["date"] = run_date(state["runId"])
     info["directory"] = str(folder)
     print(json.dumps(info, ensure_ascii=False, indent=2))
 
