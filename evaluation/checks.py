@@ -51,6 +51,11 @@ def check_case(result, case_id):
                for t in result["trace"]), "超时缺少恢复依据或预算记录")
         ck(result["failedNode"] == ("decide" if result["requestedMode"] == "agent" else "triage"),
            "超时节点与执行路径不符")
+    if case_id == "code-suspect":
+        ck([o["tool"] for o in result["observations"] if o["status"] == "ok"]
+           == ["capture_network", "find_trace", "read_version", "locate_code"],
+           "请求、日志、版本与代码的证据链不完整")
+        ck(all(i in result["completedSteps"] for i in range(3, 8)), "未完成代码路径")
     if case_id == "evidence-insufficient":
         ck(any(o["tool"] == "find_trace" and o["status"] == "empty"
                for o in result["observations"]), "未实际观察到日志缺口")

@@ -19,6 +19,11 @@ def model_context(state, phase=None):
         "usedOkTools": [c["name"] for c in ok],
         "lastOkCall": ok[-1] if ok else None,
         "phase": phase,
+        "step": state["currentStep"],
+        "observations": [dict(o, evidence=list(o["evidence"])) for o in state["observations"]],
+        "supplemental": state.get("supplemental", False),
+        "remaining": state["budgetCalls"],
+        "plan": list(state.get("plan", [])),
         "replans": state.get("replans", 0),
     }
 
@@ -50,7 +55,7 @@ def execute_action(state, action, node):
         trace(state, node, "no_tool")
         return "no_tool"
     if kind == "decision":
-        return submit_decision(state, action["payload"], node)
+        return submit_decision(state, action.get("payload"), node)
     if kind != "tool":
         contract.rs.require(False, "未知动作类型：" + str(kind))
 
@@ -74,6 +79,9 @@ def execute_action(state, action, node):
     state.setdefault("observations", []).append({
         "callId": call_id, "tool": action["name"], "status": obs["status"],
         "summary": obs["summary"], "evidence": added})
+    if "source" in obs:
+        state["observations"][-1]["source"] = obs["source"]
+        state["observations"][-1]["finding"] = obs.get("finding")
     state["budgetCalls"] = max(0, state.get("budgetCalls", 0) - 1)
     state["lastOkCall"] = {"name": action["name"], "args": args}
     trace(state, node, "tool", tool=action["name"], callId=call_id, cost=1)
@@ -84,10 +92,11 @@ def submit_decision(state, payload, node):
     """结构化判断只作为一致性校验输入，进度仍由权威状态机决定。"""
     try:
         contract.validate_decision(state, payload)
-    except contract.Rejected as exc:
+    except (contract.Rejected, ValueError) as exc:
+        code = getattr(exc, "code", "BAD_DECISION")
         state.setdefault("rejections", []).append(
-            {"code": exc.code, "message": exc.message, "node": node})
-        trace(state, node, "decision_rejected", code=exc.code)
+            {"code": code, "message": str(exc), "node": node})
+        trace(state, node, "decision_rejected", code=code)
         return "rejected"
     state.setdefault("decisions", []).append(dict(payload))
     state["pendingDecision"] = dict(payload)

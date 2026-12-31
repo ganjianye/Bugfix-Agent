@@ -27,6 +27,28 @@ def _decision(diagnosis, reproduction, next_action, reason, requires_human=False
 
 
 CASES = {
+    "code-suspect": {
+        "title": "产品查询接口空指针异常",
+        "preferred": ["capture_network", "find_trace", "read_version", "locate_code"],
+        "decision": _decision("CODE_SUSPECTED", "REPRODUCED", "READ_LOGS",
+                              "全部产品查询返回 500，单产品查询正常，需关联异常堆栈"),
+        "observations": {
+            "capture_network": {"status": "ok", "summary": "POST /api/products/query · 全选返回 HTTP 500，单选返回 200",
+                                "evidence": ["E01"]},
+            "find_trace": {"status": "ok", "summary": "NullPointerException · ProductService.query，第 128 行",
+                           "evidence": ["E02"]},
+            "read_version": {"status": "ok", "summary": "部署版本与源码一致 · demo-sha", "evidence": ["demo-sha"]},
+            "locate_code": {"status": "ok", "summary": "ProductService.java:128 · category.trim() 未判断空值",
+                            "evidence": ["E04"],
+                            "finding": "全选查询时，分类字段可能为空。调用 category.trim() 触发空指针异常，与日志堆栈位置一致。",
+                            "source": {"file": "ProductService.java", "line": 128,
+                                       "lines": ["String category = req.getCategory();",
+                                                 "String key = category.trim();",
+                                                 "return repository.find(key);"]}},
+        },
+        "perturbations": [],
+        "expected": {"diagnosisType": "CODE_SUSPECTED", "status": "COMPLETED"},
+    },
     "data-suspect": {
         "title": "数据嫌疑跳报告",
         "preferred": ["capture_network"],
@@ -47,7 +69,8 @@ CASES = {
                               "证据不足，代码与数据均无法排除，先查日志"),
         "decision_after_replan": _decision("UNCLEAR", "PARTIAL", "ASK_HUMAN",
                                            "日志缺口未补齐，需人工补采", True),
-        "observations": {"find_trace": {"status": "empty", "summary": "该证据编号无日志", "evidence": []}},
+        "observations": {"read_logs": {"status": "ok", "summary": "补采日志显示测试数据的产品分类缺失，未发现代码堆栈", "evidence": ["E03"]},
+                         "find_trace": {"status": "empty", "summary": "该证据编号无日志", "evidence": []}},
         "perturbations": [],
         "expected": {"minReplans": 1, "noCodeRootCause": True, "paused": True,
                      "status": "BLOCKED", "diagnosisType": "UNCLEAR",

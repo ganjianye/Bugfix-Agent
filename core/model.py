@@ -62,6 +62,22 @@ class ReplayModel:
         injected = self._perturbation(context)
         if injected is not None:
             return injected
+        if context["supplemental"]:
+            if "read_logs" not in context["usedOkTools"]:
+                return {"type": "tool", "name": "read_logs", "args": args_for("read_logs", context)}
+            return self._conclusion(context, "补采日志指向测试数据缺少产品分类，建议修正数据后复测",
+                                    "DATA_SUSPECTED", "REPORT")
+        if self.case_id == "code-suspect" and not context["phase"]:
+            # 工具选取依赖已成功的观察。由状态机决定当前可提交的业务判断。
+            observed = {o["tool"] for o in context["observations"] if o["status"] == "ok"}
+            tool = {3: "capture_network", 4: "find_trace", 5: "read_version",
+                    6: "locate_code"}[context["step"]]
+            if tool not in observed:
+                return {"type": "tool", "name": tool, "args": args_for(tool, context)}
+            if context["step"] == 4:
+                return self._conclusion(context, "请求已关联到空指针异常，需核对部署版本",
+                                        "CODE_SUSPECTED", "READ_VERSION")
+            return self._decision_action(context)
         if context.get("phase") == "triage":
             return self._decision_action(context)
         allowed = context.get("allowed", ())
@@ -72,6 +88,11 @@ class ReplayModel:
         if context.get("phase") == "tool":
             return {"type": "no_tool"}
         return self._decision_action(context)
+
+    def _conclusion(self, context, reason, diagnosis, action):
+        payload = dict(self.case["decision"], diagnosisType=diagnosis, reason=reason,
+                       nextAction=action, evidenceIds=list(context["evidenceIds"]))
+        return {"type": "decision", "payload": payload}
 
     def _decision_action(self, context):
         template = (self.case.get("decision_after_replan")

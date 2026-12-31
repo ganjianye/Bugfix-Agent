@@ -18,6 +18,8 @@ class RouterState(TypedDict, total=False):
     case: str
     mode: str
     runId: str
+    supplemental: bool
+    plan: list
     draft: object
     attemptIndex: int
     attempt: object
@@ -76,6 +78,10 @@ def report_node(state):
     s = copy_state(state)
     if s.get("status") == "COMPLETED":
         return s
+    if s.get("diagnosisType") == "CODE_SUSPECTED":
+        locations = [o for o in s["observations"] if o["tool"] == "locate_code" and o.get("finding")]
+        if locations:
+            s["diagnosisReason"] = locations[-1]["finding"]
     s["currentStep"] = 7
     authority.new_attempt(s)
     authority.advance(s)

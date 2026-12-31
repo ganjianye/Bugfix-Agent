@@ -4,6 +4,7 @@ BugFix Agent 帮助测试和开发人员从一张缺陷工单追到页面请求�
 
 | 想做什么 | 入口 | 得到什么 |
 |---|---|---|
+| 用浏览器观察 Agent 的工具选择、补采与结论 | [Vue 3 诊断工作台](项目介绍/LangGraph-Agent与诊断工作台.md) | 路径回放、证据详情、运行历史、报告导出与四组对比 |
 | 在获准的测试环境排查一张工单 | [SKILL.md](SKILL.md) · [七步排查](步骤/README.md) | 可续跑的 `run.md`、证据索引、定位报告或阻塞说明 |
 | 在本机体验一次决策 | [main.py](main.py) | 指定引擎和策略的合成案例摘要，附加 `--trace` 可看节点级轨迹 |
 | 比较原生 Python 与 LangGraph | [实验过程与分析](对比实验/README.md) · [首轮报告](对比实验/首轮/report.md) · [原始结果](对比实验/首轮/results.json) | 同一批输入下的状态差异、工具行为、重规划、移交及本机耗时 |
@@ -13,6 +14,19 @@ BugFix Agent 帮助测试和开发人员从一张缺陷工单追到页面请求�
 ## 快速开始
 
 从仓库根目录运行以下命令。首轮验证环境为 Windows、Python 3.12.7、LangGraph 1.0.10。`-X utf8` 让中文输出和重定向使用 UTF-8。
+
+### 启动 Vue 3 + TypeScript 诊断工作台
+
+从仓库根目录运行。已安装依赖并构建完成后，仅需执行最后一行。
+
+```powershell
+python -m pip install -r exp/langgraph_router/requirements.txt
+npm --prefix frontend ci
+npm --prefix frontend run build
+python -X utf8 workbench.py
+```
+
+打开 [本地工作台](http://127.0.0.1:8765)。默认展示代码嫌疑案例。选择「证据不足」和「LangGraph · Agent」，使用默认预算运行，可在等待人工时点击「补采日志并继续」。历史最多保存 50 条，服务重启后清空。详见[运行指南与 Agent 节点设计](项目介绍/LangGraph-Agent与诊断工作台.md)。
 
 ### 仅运行原生 Python
 
@@ -53,7 +67,9 @@ flowchart TD
     S --> F["tools/run_state.py 文件状态命令"]
     F --> P["run.md · attempts · 定位报告"]
     F --> R["共享分流校验与 complete_step"]
-    X["五个合成案例"] --> M["main.py 或 evaluation.benchmark"]
+    UI["Vue 3 工作台"] --> API["本地 HTTP API"]
+    API --> E
+    X["六个合成案例"] --> M["main.py 或 evaluation.benchmark"]
     M --> E["engines.run_case"]
     E --> A["A 原生 Python 循环"]
     E --> G["LangGraph StateGraph"]
@@ -86,7 +102,11 @@ flowchart TD
 - **可复核性**　`requestedMode` 保存入口，`mode` 保存最终模式。`authorityTransitions` 记录进度转换，`trace` 记录节点动作，`stopReason` 解释为何暂停。`cost` 是模拟预算单位。
 - **实验边界**　A 是为对照编写的 Python 调度器。原先由 Cursor 阅读步骤说明的完整排查过程未纳入计时。C、D 使用 [ReplayModel](core/model.py) 的预设策略，尚未接入在线 LLM。
 
-## 首轮发现
+## 当前验证结果
+
+加入「产品查询接口空指针异常」后，六个场景覆盖请求采集、日志关联、部署复核及代码定位。24 个组合各执行 10 次，均符合预期。当前工作台的四组对比用于单案观察，重复评测使用命令行。
+
+## 首轮发现（历史五案基线）
 
 五个合成案例覆盖数据嫌疑、证据不足、旧尝试晚到、重复触发和模型超时。每个组合重复 10 次。全部 20 个组合均通过行为验收，其中每组 3 个案例完成、2 个按预期阻塞。
 
@@ -114,13 +134,15 @@ flowchart TD
 Bugfix-Agent/
 ├── README.md                      项目入口
 ├── SKILL.md                       测试工单的执行约定
+├── workbench.py                 本地工作台 HTTP 服务和运行记录
+├── frontend/                    Vue 3 + TypeScript + Vite
 ├── main.py                        离线单组 CLI
 ├── core/
 │   ├── nodes.py                   RouterState、初始状态、共享节点
 │   ├── authority.py               调用主线业务状态转换
 │   ├── contract.py                七个工具与动作校验
 │   ├── executor.py                工具执行、观察和拒绝记录
-│   ├── fixtures.py                五个合成案例及预期
+│   ├── fixtures.py                六个合成案例及预期
 │   └── model.py                   ReplayModel 和在线占位
 ├── engines/
 │   ├── __init__.py                四组映射和统一 run_case
@@ -151,6 +173,6 @@ python -X utf8 -m unittest discover -s exp/langgraph_router/tests -v
 python -X utf8 exp/langgraph_router/runner.py --all
 ```
 
-前两条分别运行 33 项和 7 项测试。最后一条保留[历史三组入口](exp/langgraph_router/README.md)，仅运行 B/C/D。只需验证工单状态工具时，可运行 `python -m unittest discover -s tests -p test_run_state.py`。
+前两条分别运行 38 项和 7 项测试。最后一条保留[历史三组入口](exp/langgraph_router/README.md)，仅运行 B/C/D。只需验证工单状态工具时，可运行 `python -m unittest discover -s tests -p test_run_state.py`。
 
 [版本路线图](项目计划/README.md) · [V0.2 清单](项目计划/V0.2-智能缺陷定位闭环.md) · [状态管理设计](项目介绍/任务状态管理.md) · [状态与 Memory 九问](项目介绍/任务状态管理与Memory九问九答.md) · [报告提示词](prompts/定位诊断.md)

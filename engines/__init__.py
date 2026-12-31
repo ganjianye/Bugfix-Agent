@@ -11,7 +11,7 @@ GROUPS = {
 }
 
 
-def run_case(case, mode="workflow", model=None, online=False, budget=12, *, engine="langgraph"):
+def run_case(case, mode="workflow", model=None, online=False, budget=12, *, engine="langgraph", run_id="RUN-EXP-001"):
     if (engine, mode) not in GROUPS.values():
         raise ValueError(f"不支持的执行组合 {engine}/{mode}")
     if case not in CASES or budget < 0:
@@ -24,6 +24,6 @@ def run_case(case, mode="workflow", model=None, online=False, budget=12, *, engi
         model = OnlineModel()
     elif model is None:
         model = ReplayModel(case)
-    state = initial_state(case, mode, budget=budget)
+    state = initial_state(case, mode, run_id=run_id, budget=budget)
     result = run(state, model)
     return dict(result, engine=engine, requestedMode=mode)

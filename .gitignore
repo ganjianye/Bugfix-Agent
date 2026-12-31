@@ -19,3 +19,5 @@ _append_rule.py
 /运行产物/**/.state-*.tmp
 /运行产物/**/attempts/
 /运行产物/**/run.md
+/frontend/node_modules/
+/frontend/dist/

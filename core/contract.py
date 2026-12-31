@@ -98,6 +98,11 @@ def validate_call(state, action, allowed=None):
     for key in ("evidenceId", "routeId", "sha"):
         if key in args and args[key] not in state.get("evidenceIds", []):
             raise Rejected("BAD_EVIDENCE", "引用了本次运行未登记的对象：" + key)
+    if name == "locate_code":
+        versions = [o for o in state["observations"] if o["tool"] == "read_version"
+                    and o["status"] == "ok"]
+        if not versions or args["sha"] not in versions[-1]["evidence"]:
+            raise Rejected("UNVERIFIED_VERSION", "代码定位需要已核对的版本")
     signature = name + "|" + repr(sorted(args.items()))
     for call in state.get("toolCalls", []):
         if call.get("signature") == signature and call.get("status") == "ok":
@@ -120,6 +125,8 @@ def validate_decision(state, payload):
     rs.require(payload["nextAction"] in DECISION_ACTIONS, "下一步动作非法")
     rs.require(isinstance(payload["requiresHuman"], bool), "requiresHuman 必须是布尔值")
     rs.require(isinstance(payload["evidenceIds"], list), "evidenceIds 必须是列表")
+    if not payload["evidenceIds"]:
+        raise Rejected("BAD_EVIDENCE", "结论必须引用已采集的证据")
     for ref in payload["evidenceIds"]:
         if ref not in state.get("evidenceIds", []):
             raise Rejected("BAD_EVIDENCE", "判断引用了未登记证据：" + str(ref))

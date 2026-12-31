@@ -96,11 +96,23 @@ def after_autonomous(state):
 
 # ---------- agent 入口 ----------
 
+def plan_node(state):
+    s = copy_state(state)
+    if s.get("supplemental"):
+        s["plan"] = ["补采日志", "复核结论"]
+    elif s["currentStep"] == 4:
+        s["plan"] = ["补齐日志", "重新分流", "复核证据"]
+    else:
+        s["plan"] = ["采集对照请求", "判断故障类型", "按需查日志与部署版本", "复核证据"]
+    authority.trace(s, "plan", "planned", objectives=s["plan"])
+    return s
+
+
 def decide_node(state, model):
     s = copy_state(state)
     # 没有步骤号：以「第 3 步分流登记」为等价复核点，避免另造校验规则。
     # 权威状态机给出的第 4 步（重新分流）必须保留，否则会原地循环。
-    if s.get("currentStep") not in (3, 4, 7):
+    if s.get("currentStep") not in (3, 4, 5, 6, 7):
         s["currentStep"] = 3
     authority.new_attempt(s)
     action = executor.ask_model(s, model, phase=None, node="decide")
@@ -119,10 +131,14 @@ def submit_node(state):
         authority.pause(s, "NO_DECISION")
         return s
     s["lastDecision"] = dict(decision)
-    authority.transition(s, decision)
     s["pendingDecision"] = None
     if decision.get("requiresHuman") or decision.get("nextAction") == "ASK_HUMAN":
-        authority.pause(s, "NEEDS_HUMAN")
+        s["diagnosisType"] = decision["diagnosisType"]
+        s["diagnosisReason"] = decision["reason"]
+        s["missingEvidence"] = ["日志"]
+        s["stopReason"] = "NEEDS_HUMAN"
+    else:
+        authority.transition(s, decision)
     return s
 
 
@@ -132,11 +148,45 @@ def route_decide(state):
     if state.get("replanReason"):
         return "replan"
     outcome = state.get("lastActionStatus")
-    if outcome == "decision":
-        return "submit"
+    if outcome == "decision" or (outcome == "ok" and state["currentStep"] in (5, 6)):
+        return "verify"
     if outcome == "no_tool":
         return "submit"
     return "decide"
+
+
+def verify_node(state):
+    """仅让证据满足当前阶段的结果推进业务进度。"""
+    s = copy_state(state)
+    step = s["currentStep"]
+    seen = {o["tool"]: o for o in s["observations"] if o["status"] == "ok"}
+    decision = s.get("pendingDecision") or {}
+    required = ["capture_network"]
+    if step >= 4 and not decision.get("requiresHuman"):
+        required.append("read_logs" if s.get("supplemental") else "find_trace")
+    if step >= 5:
+        required.append("read_version")
+    if step == 6:
+        required.append("locate_code")
+    missing = [tool for tool in required if not seen.get(tool, {}).get("evidence")]
+    if missing or (step >= 5 and decision):
+        s["missingEvidence"] = missing
+        s["stopReason"] = "EVIDENCE_GAP" if missing else "INVALID_STAGE"
+        s["pendingDecision"] = None
+        authority.trace(s, "verify", "verification_failed", missing=missing)
+        return s
+    authority.trace(s, "verify", "verified", tools=required)
+    if step in (5, 6):
+        authority.advance(s)
+    return s
+
+
+def route_verify(state):
+    if state.get("stopReason"):
+        return "pause"
+    if state.get("pendingDecision"):
+        return "submit"
+    return route_submit(state)
 
 
 def route_submit(state):
@@ -155,8 +205,12 @@ def build_agent_graph(model):
                      ("replan", replan_node), ("report", report_node),
                      ("pause", pause_node)):
         builder.add_node(name, fn)
-    mapping = _identity_map("decide", "submit", "replan", "report", "pause")
-    builder.add_edge(START, "decide")
+    builder.add_node("plan", plan_node)
+    builder.add_node("verify", verify_node)
+    mapping = _identity_map("decide", "verify", "submit", "replan", "report", "pause")
+    builder.add_edge(START, "plan")
+    builder.add_edge("plan", "decide")
+    builder.add_conditional_edges("verify", route_verify, mapping)
     builder.add_conditional_edges("decide", route_decide, mapping)
     builder.add_conditional_edges("submit", route_submit, mapping)
     builder.add_conditional_edges("replan", lambda s: route_after_replan(s, agent_mode=True),
@@ -175,3 +229,19 @@ def run(state, model):
                 "auto": build_auto_graph}
     graph = builders[state["mode"]](model)
     return graph.invoke(state, config={"recursion_limit": 60})
+
+
+def resume_with_logs(result):
+    """仅续跑由服务端保留的缺日志案例，复用原始证据和剩余预算。"""
+    from core.model import ReplayModel
+
+    if not (result["case"] == "evidence-insufficient" and result["mode"] == "agent"
+            and result["status"] == "BLOCKED" and result["stopReason"] == "NEEDS_HUMAN"
+            and result["budgetCalls"] > 0 and not result.get("supplemental")):
+        raise ValueError("当前运行不可补采")
+    s = copy_state(result)
+    s.update(supplemental=True, stopReason=None, replanReason=None, failedNode=None,
+             status="READY", missingEvidence=[], currentStep=4)
+    authority.trace(s, "resume", "resumed", source="read_logs")
+    updated = run(s, ReplayModel(s["case"]))
+    return dict(updated, engine=result["engine"], requestedMode=result["requestedMode"])

@@ -36,7 +36,7 @@ class DualEngineTest(unittest.TestCase):
                 self.assertIn("draft", row["state"])
                 self.assertEqual(2, len(row["elapsedMs"]))
         for item in benchmark.aggregate(data):
-            self.assertEqual((5, 3, 2), (item["passed"], item["completed"], item["blocked"]))
+            self.assertEqual((6, 4, 2), (item["passed"], item["completed"], item["blocked"]))
 
     def test_missing_none_is_a_parity_failure(self):
         self.assertEqual(["draft"], benchmark.mismatches({"draft": None}, {}))
@@ -79,7 +79,7 @@ class DualEngineTest(unittest.TestCase):
 
         with patch.object(benchmark, "run_case", side_effect=drift):
             data = benchmark.compare(1)
-        self.assertEqual([0, 0, 5, 5], [s["passed"] for s in benchmark.aggregate(data)])
+        self.assertEqual([0, 0, 6, 6], [s["passed"] for s in benchmark.aggregate(data)])
         self.assertIn("FAIL", benchmark.render(data))
 
 
